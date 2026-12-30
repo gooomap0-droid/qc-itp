@@ -106,6 +106,15 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
   h1{font-size:23px}
   .itp-h .en{font-size:15px}
 }
+
+.gear{position:fixed;top:calc(8px + env(safe-area-inset-top));inset-inline-start:8px;z-index:40;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(16,24,32,.12);padding:0}
+.gear svg{width:18px;height:18px;stroke:var(--accent-deep);fill:none;stroke-width:1.8;stroke-linecap:round}
+.sheet-bg{position:fixed;inset:0;background:rgba(15,23,42,.3);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:440px;border-radius:16px 16px 0 0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(16,24,32,.2)}
+.sheet h3{margin:2px 4px 10px;font-size:12.5px;color:var(--muted);font-weight:700}
+.sheet button,.sheet label{display:block;width:100%;text-align:right;font-family:inherit;font-size:14px;font-weight:700;padding:12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);margin-bottom:8px;cursor:pointer;box-sizing:border-box}
+.sheet .primary{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.sheet .danger{color:#9b1c1c}
 </style>
 </head>
 <body>
@@ -306,6 +315,31 @@ document.getElementById('q').addEventListener('input', e=>{
 try{ const saved = localStorage.getItem('qc-itp-tab'); if(saved && TABS.some(x=>x.id===saved)) state.tab = saved; }catch(e){}
 render();
 
+</script>
+
+<button class="gear" id="gearBtn" type="button" aria-label="إعدادات النسخة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
+<div class="sheet-bg" id="sheetBg" hidden><div class="sheet">
+  <h3>إعدادات النسخة</h3>
+  <label class="primary" for="gearFile">تغيير ملف البيانات</label>
+  <button id="gearBack" type="button">رجوع للدليل العام</button>
+  <button id="gearRemove" class="danger" type="button">مسح النسخة من الجهاز</button>
+</div></div>
+<input id="gearFile" type="file" accept=".json,.html,.htm,application/json,text/html" style="position:absolute;width:1px;height:1px;opacity:.01;border:0;padding:0">
+<script>
+(function(){
+  var bg=document.getElementById('sheetBg');
+  function close(){ bg.hidden=true; }
+  document.getElementById('gearBtn').addEventListener('click', function(e){ e.stopPropagation(); bg.hidden=!bg.hidden; });
+  bg.addEventListener('click', function(e){ if(e.target===bg) close(); });
+  document.getElementById('gearBack').addEventListener('click', function(){ close(); try{ parent.postMessage({qc:'back'},'*'); }catch(e){} });
+  document.getElementById('gearRemove').addEventListener('click', function(){ close(); try{ parent.postMessage({qc:'remove'},'*'); }catch(e){} });
+  document.getElementById('gearFile').addEventListener('change', function(){
+    var f=this.files&&this.files[0]; this.value=''; if(!f) return; close();
+    var r=new FileReader();
+    r.onload=function(){ try{ parent.postMessage({qc:'data', text:String(r.result||''), name:f.name},'*'); }catch(e){} };
+    r.readAsText(f,'utf-8');
+  });
+})();
 </script>
 </body>
 </html>
