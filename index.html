@@ -301,7 +301,7 @@ document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h
     if(viewing && stored && stored.data){
       vipFrame.removeAttribute('src');
       getTpl().then(function(t){
-        vipFrame.srcdoc=t.replace('__QCDATA__', JSON.stringify(stored.data));
+        vipFrame.srcdoc=t.replace('__QCDATA__', JSON.stringify(stored.data.sections||stored.data));
       });
       vipView.hidden=false;
       document.body.classList.add('vip');
@@ -376,9 +376,15 @@ document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h
   removeBtn.addEventListener('click', doRemove);
 
   dbGet().then(function(rec){
-    if(rec && rec.data){ stored=rec; viewing=true; render(); }
-    else if(rec){ dbDel(); render(); }
-    else render();
+    if(rec && rec.data){ stored=rec; viewing=true; render(); return; }
+    if(rec && rec.text){                      // migrate an old full-page copy into data
+      var mig=parseData(String(rec.text), rec.name||'');
+      if(mig){ var nr={data:mig, name:rec.name||'migrated', savedAt:rec.savedAt||Date.now()};
+        dbPut(nr).then(function(){ stored=nr; viewing=true; render(); }, function(){ stored=nr; viewing=true; render(); });
+        return; }
+    }
+    if(rec){ dbDel(); }
+    render();
   }).catch(function(){ render(); });
 })();
 </script>
