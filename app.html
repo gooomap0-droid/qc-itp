@@ -118,6 +118,12 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
 .sheet .primary{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
 .sheet .danger{color:#9b1c1c}
 [hidden]{display:none!important}
+.lock{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 16px;text-align:center;margin-top:6px}
+.lock h3{margin:0 0 6px;font-size:15px}
+.lock p{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+.lock input{font-family:inherit;font-size:22px;letter-spacing:10px;text-align:center;width:150px;padding:10px 6px;border:1px solid var(--line);border-radius:10px;direction:ltr}
+.lock button{margin-top:12px;font-family:inherit;font-size:14px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:var(--accent-deep);color:#fff;cursor:pointer}
+.lock .lerr{color:#9b1c1c;font-size:12.5px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -297,6 +303,54 @@ function searchHTML(q){
   return total ? out : `<div class="empty">مفيش نتيجة لـ «${esc(q)}».<br>جرّب رقم ITP كامل أو جزء منه (مثال: 309 أو 1234-309)، أو كلمة إنجليزي زي panel أو slab.</div>`;
 }
 
+const PIN_KEY='qc-itp-pin';
+function pinHash(v){ let h=5381; for(let i=0;i<v.length;i++){ h=((h*33)^v.charCodeAt(i))>>>0; } return 'h'+h; }
+function hasPin(){ try{ return !!localStorage.getItem(PIN_KEY); }catch(e){ return false; } }
+function locked(){ return state.tab!=='guide' && !unlocked; }
+function lockHTML(){
+  return `<div class="lock">
+    <h3>المشروع مقفول</h3>
+    <p>اكتب الكود اللي معاك عشان يفتح محتوى المشروع. المحتوى مشفّر على الموقع، ومش بيتفك غير بالكود ده على جهازك.</p>
+    <input id="pinIn" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="••••••">
+    <div><button id="pinGo" type="button">فتح</button></div>
+    <div class="lerr" id="pinErr" hidden></div>
+  </div>`;
+}
+let unlocked = false, encBlob = null;
+function b64buf(b){ const s=atob(b), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+function getEnc(){
+  if(encBlob) return Promise.resolve(encBlob);
+  return fetch('content.enc.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.json()).then(o=>{ encBlob=o; return o; });
+}
+function unlockWith(code){
+  return getEnc().then(function(o){
+    const enc=new TextEncoder();
+    return crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']).then(function(base){
+      return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64buf(o.salt), iterations:o.iterations, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
+    }).then(function(key){
+      return crypto.subtle.decrypt({name:'AES-GCM', iv:b64buf(o.iv)}, key, b64buf(o.ct));
+    }).then(function(buf){
+      const obj=JSON.parse(new TextDecoder().decode(buf));
+      if(!obj || !Array.isArray(obj.sections) || !obj.sections.length) throw new Error('shape');
+      applySections(obj.sections);
+      unlocked=true; state.q=''; document.getElementById('q').value='';
+      if(!TABS.some(x=>x.id===state.tab)) state.tab = TABS[1] ? TABS[1].id : 'guide';
+      render(); window.scrollTo({top:0});
+      return true;
+    });
+  });
+}
+document.addEventListener('click', function(e){
+  if(e.target && e.target.id==='pinGo'){
+    const inp=document.getElementById('pinIn'), err=document.getElementById('pinErr');
+    const v=(inp.value||'').trim();
+    if(v.length<4){ err.textContent='اكتب الكود كامل.'; err.hidden=false; return; }
+    err.textContent='بيفتح…'; err.hidden=false;
+    unlockWith(v).then(function(){ err.hidden=true; }).catch(function(){
+      err.textContent='الكود غلط. جرّب تاني.'; err.hidden=false; inp.value='';
+    });
+  }
+});
 function render(){
   document.getElementById('tabs').innerHTML = tabsHTML();
   const view = document.getElementById('view');
@@ -304,9 +358,11 @@ function render(){
     view.innerHTML = searchHTML(state.q);
   } else if(state.tab==='guide'){
     view.innerHTML = guideHTML();
+  } else if(locked()){
+    view.innerHTML = lockHTML();
   } else {
     const sec = SECTIONS.find(s=>s.id===state.tab);
-    view.innerHTML = sectionHTML(sec);
+    view.innerHTML = sectionHTML(sec || {id:'x',code:'—',name:'',itps:[]});
   }
   try{localStorage.setItem('qc-itp-tab', state.tab);}catch(e){}
 }
@@ -350,6 +406,7 @@ render();
   <h3>إعدادات النسخة</h3>
   <label class="primary" for="gearFile">تغيير ملف البيانات</label>
   <button id="gearBack" type="button">رجوع للدليل العام</button>
+  <button id="gearLock" type="button">قفل المشروع</button>
   <button id="gearRemove" class="danger" type="button">مسح النسخة من الجهاز</button>
 </div></div>
 <input id="gearFile" type="file" accept=".json,.html,.htm,application/json,text/html" style="position:absolute;width:1px;height:1px;opacity:.01;border:0;padding:0">
@@ -360,6 +417,7 @@ render();
   document.getElementById('gearBtn').addEventListener('click', function(e){ e.stopPropagation(); bg.hidden=!bg.hidden; });
   bg.addEventListener('click', function(e){ if(e.target===bg) close(); });
   document.getElementById('gearBack').addEventListener('click', function(){ close(); try{ parent.postMessage({qc:'back'},'*'); }catch(e){} });
+  document.getElementById('gearLock').addEventListener('click', function(){ close(); unlocked=false; state.tab='guide'; render(); window.scrollTo({top:0}); });
   document.getElementById('gearRemove').addEventListener('click', function(){ close(); try{ parent.postMessage({qc:'remove'},'*'); }catch(e){} });
   document.getElementById('gearFile').addEventListener('change', function(){
     var f=this.files&&this.files[0]; this.value=''; if(!f) return; close();
