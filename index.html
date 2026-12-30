@@ -429,11 +429,11 @@ document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h
   window.addEventListener('hashchange', openFromHash);
 
   dbGet().then(function(rec){
-    if(rec && rec.data){ stored=rec; viewing=true; render(); return; }
+    if(rec && rec.data){ stored=rec; viewing=true; render(); openFromHash(); return; }
     if(rec && rec.text){                      // migrate an old full-page copy into data
       var mig=parseData(String(rec.text), rec.name||'');
       if(mig){ var nr={data:mig, name:rec.name||'migrated', savedAt:rec.savedAt||Date.now()};
-        dbPut(nr).then(function(){ stored=nr; viewing=true; render(); }, function(){ stored=nr; viewing=true; render(); });
+        dbPut(nr).then(function(){ stored=nr; viewing=true; render(); openFromHash(); }, function(){ stored=nr; viewing=true; render(); openFromHash(); });
         return; }
     }
     if(rec){ dbDel(); }
