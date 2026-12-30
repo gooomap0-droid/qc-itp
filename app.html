@@ -127,6 +127,34 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
 .lock button{margin-top:12px;font-family:inherit;font-size:14px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:var(--accent-deep);color:#fff;cursor:pointer}
 .lock .lhint{font-size:12px;color:var(--muted);margin:12px 2px 0;line-height:1.7}
 .lerr{color:#9b1c1c;font-size:12.5px;margin-top:10px}
+.mode.on{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.cwrap{max-width:640px;margin:0 auto}
+.cbar{display:flex;gap:8px;align-items:center;margin:0 0 10px;flex-wrap:wrap}
+.cbar input{flex:1 1 160px;min-width:0;font-family:inherit;font-size:13px;padding:9px 12px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.cseg{display:flex;gap:6px}
+.cseg button{font-family:inherit;font-size:12px;font-weight:700;padding:8px 12px;border-radius:999px;border:1px solid var(--accent-line);background:var(--card);color:var(--accent-deep);cursor:pointer}
+.cseg button.on{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;box-shadow:var(--shadow);overflow:hidden}
+.ccard summary{list-style:none;cursor:pointer;padding:11px 13px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.ccard summary::-webkit-details-marker{display:none}
+.ccode{font-weight:800;font-size:12px;color:#fff;background:var(--accent-deep);border-radius:7px;padding:2px 7px;letter-spacing:.4px}
+.cname{font-weight:700;font-size:13.5px;color:var(--ink)}
+.car{font-size:12.5px;color:var(--ink2)}
+.cbody{padding:0 13px 12px;border-top:1px solid var(--line2)}
+.crow{display:flex;gap:8px;font-size:12.8px;line-height:1.75;margin-top:8px}
+.crow b{flex:0 0 96px;color:var(--accent-deep);font-weight:700}
+.crow span{flex:1;color:var(--ink2)}
+.cchips{margin-top:9px;display:flex;gap:5px;flex-wrap:wrap}
+.cchip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-deep);border:1px solid var(--accent-line)}
+.cnote{margin-top:9px;font-size:12.3px;line-height:1.7;color:#8a5300;background:#fff7e6;border:1px solid #f2dca6;border-radius:9px;padding:7px 9px}
+.tnode{margin:4px 0}
+.tnode summary{list-style:none;cursor:pointer;padding:8px 10px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:700;-webkit-tap-highlight-color:transparent}
+.tnode summary::-webkit-details-marker{display:none}
+.tnode summary span{font-weight:400;color:var(--muted);font-size:12px;margin-inline-start:6px}
+.tkids{margin-inline-start:12px;padding-inline-start:8px;border-inline-start:2px solid var(--line2)}
+.tleaf{font-size:12.6px;color:var(--ink2);padding:5px 9px;border-bottom:1px solid var(--line2)}
+.tleaf b{color:var(--ink)}
+.cmeta{font-size:12px;color:var(--muted);margin:2px 2px 10px}
 </style>
 </head>
 <body>
@@ -138,6 +166,7 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
       <p class="sub">ITP ورقمه وبنوده · ٤ أقسام · دوس على أي بند يفتح ترجمته</p>
     </div>
     <span class="arts">Made By ARTS</span>
+    <button class="mode" id="codesBtn" type="button">الأكواد</button>
     <button class="mode" id="modeBtn" type="button">الدليل</button>
     <button class="gear" id="gearBtn" type="button" aria-label="إعدادات النسخة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
   </div>
@@ -337,20 +366,38 @@ function lockHTML(){
     <p class="lhint">خد بالك: لو نسيت الكود مش هينفع نرجّعه لك، ولو مسحت بيانات الموقع هتحتاج تعمل كود جديد.</p>
   </div>`;
 }
-let unlocked = false, encBlob = null;
+let unlocked = false, encBlob = null, DOC = null;
+let codesTab = 'codes', codesQ = '';
 function getEnc(){
   if(encBlob) return Promise.resolve(encBlob);
   return fetch('content.enc.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.json()).then(o=>{ encBlob=o; return o; });
 }
 function deriveKey(pass, salt, iters, usage){
+  const usages = Array.isArray(usage) ? usage : [usage];
   return crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey'])
     .then(function(base){
-      return crypto.subtle.deriveKey({name:'PBKDF2', salt:salt, iterations:iters, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, [usage]);
+      return crypto.subtle.deriveKey({name:'PBKDF2', salt:salt, iterations:iters, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, usages);
     });
 }
+function getCodesBlob(){
+  return fetch('content.enc.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.json());
+}
+function codesFromShipped(){
+  return getCodesBlob().then(function(o){
+    return deriveKey(BOOT, b64buf(o.salt), o.iterations, 'decrypt').then(function(k){
+      return crypto.subtle.decrypt({name:'AES-GCM', iv:b64buf(o.iv)}, k, b64buf(o.ct));
+    }).then(function(buf){
+      const obj=JSON.parse(new TextDecoder().decode(buf));
+      return obj.doccodes || null;
+    });
+  });
+}
 function applyPlain(buf){
-  const obj=JSON.parse(new TextDecoder().decode(buf));
+  return applyPayload(JSON.parse(new TextDecoder().decode(buf)));
+}
+function applyPayload(obj){
   if(!obj || !Array.isArray(obj.sections) || !obj.sections.length) throw new Error('shape');
+  DOC = obj.doccodes || null;
   applySections(obj.sections);
   unlocked=true; state.q=''; document.getElementById('q').value='';
   if(!TABS.some(x=>x.id===state.tab)) state.tab = TABS[1] ? TABS[1].id : 'guide';
@@ -366,17 +413,32 @@ function enroll(pin){
         return crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, k, plain);
       }).then(function(ct){
         saveVault({v:1, kdf:'PBKDF2-SHA256', iterations:300000, salt:bufB64(salt), iv:bufB64(iv), ct:bufB64(new Uint8Array(ct))});
-        applyPlain(plain); return true;
-      });
+        return applyPlain(plain);
+      }).then(function(){ return true; });
     });
   });
 }
 function openVault(pin){
   const v=readVault();
   if(!v) return Promise.reject(new Error('novault'));
-  return deriveKey(pin, b64buf(v.salt), v.iterations||300000, 'decrypt').then(function(k){
+  let key=null;
+  return deriveKey(pin, b64buf(v.salt), v.iterations||300000, ['decrypt','encrypt']).then(function(k){
+    key=k;
     return crypto.subtle.decrypt({name:'AES-GCM', iv:b64buf(v.iv)}, k, b64buf(v.ct));
-  }).then(applyPlain);
+  }).then(function(buf){
+    const obj=JSON.parse(new TextDecoder().decode(buf));
+    if(obj && obj.doccodes) return obj;
+    return codesFromShipped().then(function(dc){
+      if(!dc || !key) return obj;
+      obj.doccodes = dc;
+      const iv=crypto.getRandomValues(new Uint8Array(12));
+      return crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, key, new TextEncoder().encode(JSON.stringify(obj)))
+        .then(function(ct){
+          saveVault({v:1, kdf:'PBKDF2-SHA256', iterations:v.iterations||300000, salt:v.salt, iv:bufB64(iv), ct:bufB64(new Uint8Array(ct))});
+          return obj;
+        }).catch(function(){ return obj; });
+    }).catch(function(){ return obj; });
+  }).then(applyPayload);
 }
 document.addEventListener('click', function(e){
   if(!e.target) return;
@@ -399,6 +461,50 @@ document.addEventListener('click', function(e){
     });
   }
 });
+const DISC = {c:'مدني', a:'معماري', e:'كهرباء', m:'ميكانيكا', g:'عام'};
+function discChips(csv){
+  return String(csv||'').split(',').map(function(x){ return DISC[x.trim()] || ''; })
+    .filter(Boolean).map(function(n){ return '<span class="cchip">'+esc(n)+'</span>'; }).join('');
+}
+function codesListHTML(){
+  const list = (DOC && DOC.codes) || [];
+  if(!list.length) return '<div class="empty">مفيش أكواد محمّلة.</div>';
+  return '<div class="cmeta">'+list.length+' كود مستند — دوس على أي كود يفتح تفاصيله.</div>' + list.map(function(r){
+    const code=r[0]||'', en=r[1]||'', ar=r[2]||'', what=r[3]||'', who=r[4]||'', cyc=r[5]||'', disc=r[6]||'', note=r[7]||'';
+    return '<details class="ccard" data-k="'+esc((code+' '+en+' '+ar).toLowerCase())+'">'+
+      '<summary><span class="ccode">'+esc(code)+'</span><span class="cname">'+esc(en)+'</span><span class="car">'+esc(ar)+'</span></summary>'+
+      '<div class="cbody">'+
+        (what?'<div class="crow"><b>بيعمل إيه</b><span>'+esc(what)+'</span></div>':'')+
+        (who?'<div class="crow"><b>مين بيعمله</b><span>'+esc(who)+'</span></div>':'')+
+        (cyc?'<div class="crow"><b>دوره في الدورة</b><span>'+esc(cyc)+'</span></div>':'')+
+        (disc?'<div class="cchips">'+discChips(disc)+'</div>':'')+
+        (note?'<div class="cnote">مش واضح: '+esc(note)+'</div>':'')+
+      '</div></details>';
+  }).join('');
+}
+function treeHTML(nodes, depth){
+  return nodes.map(function(n){
+    const ar=n[0]||'', en=n[1]||'', kids=n[2];
+    if(Array.isArray(kids)){
+      return '<details class="tnode"'+(depth<1?' open':'')+'><summary>'+esc(ar)+'<span>'+esc(en)+'</span></summary>'+
+        '<div class="tkids">'+treeHTML(kids, depth+1)+'</div></details>';
+    }
+    return '<div class="tleaf"><b>'+esc(en)+'</b> — '+esc(ar)+'</div>';
+  }).join('');
+}
+function codesHTML(){
+  if(!DOC) return '<div class="cwrap"><div class="empty">الأكواد جوه المحتوى المقفول. افتح المشروع بكودك الأول.</div></div>';
+  const body = codesTab==='tree'
+    ? '<div class="cmeta">الشجرة: تخصص ← نظام ← نظام فرعي ← نوع عنصر. دوس على أي مستوى يفتح اللي تحته.</div>'+treeHTML((DOC.tree||[]),0)
+    : codesListHTML();
+  return '<div class="cwrap">'+
+    '<div class="cbar">'+
+      '<div class="cseg"><button type="button" data-ctab="codes" class="'+(codesTab==='codes'?'on':'')+'">الأكواد</button>'+
+      '<button type="button" data-ctab="tree" class="'+(codesTab==='tree'?'on':'')+'">الشجرة</button></div>'+
+      (codesTab==='codes' ? '<input id="codesQ" type="search" placeholder="دوّر بكود أو اسم… مثال: ITP" value="'+esc(codesQ)+'">' : '')+
+    '</div>'+ body +'</div>';
+}
+
 function render(){
   document.getElementById('tabs').innerHTML = tabsHTML();
   const view = document.getElementById('view');
@@ -406,6 +512,8 @@ function render(){
     view.innerHTML = searchHTML(state.q);
   } else if(state.tab==='guide'){
     view.innerHTML = guideHTML();
+  } else if(state.tab==='codes'){
+    view.innerHTML = locked() ? lockHTML() : codesHTML();
   } else if(locked()){
     view.innerHTML = lockHTML();
   } else {
@@ -417,22 +525,42 @@ function render(){
 }
 
 let lastSection = 'arch';
-function syncMode(){ const b=document.getElementById('modeBtn'); if(b) b.textContent = state.tab==='guide' ? 'المشروع' : 'الدليل'; }
+function syncMode(){ const b=document.getElementById('modeBtn'); if(b) b.textContent = state.tab==='guide' ? 'المشروع' : 'الدليل';
+  const c=document.getElementById('codesBtn'); if(c) c.classList.toggle('on', state.tab==='codes'); }
+document.getElementById('codesBtn').addEventListener('click', ()=>{
+  if(state.tab==='codes'){ state.tab = lastSection || 'guide'; }
+  else { if(state.tab!=='guide') lastSection = state.tab; state.tab='codes'; }
+  state.q=''; document.getElementById('q').value='';
+  render(); window.scrollTo({top:0, behavior:'smooth'});
+});
+
 document.getElementById('modeBtn').addEventListener('click', ()=>{
   if(state.tab==='guide'){ state.tab = lastSection || 'arch'; }
-  else { lastSection = state.tab; state.tab='guide'; }
+  else { if(state.tab!=='codes') lastSection = state.tab; state.tab='guide'; }
   state.q=''; document.getElementById('q').value='';
   render(); window.scrollTo({top:0, behavior:'smooth'});
 });
 
 document.getElementById('tabs').addEventListener('click', e=>{
   const b = e.target.closest('.tab'); if(!b) return;
-  state.tab = b.dataset.tab; if(state.tab!=='guide') lastSection=state.tab; state.q=''; document.getElementById('q').value='';
+  state.tab = b.dataset.tab; if(state.tab!=='guide' && state.tab!=='codes') lastSection=state.tab; state.q=''; document.getElementById('q').value='';
   render();
   window.scrollTo({top:0, behavior:'smooth'});
 });
 
+document.getElementById('view').addEventListener('input', e=>{
+  if(e.target && e.target.id==='codesQ'){
+    codesQ = e.target.value;
+    const q = codesQ.trim().toLowerCase().replace(/-/g,'');
+    document.querySelectorAll('.ccard').forEach(function(c){
+      const k = (c.getAttribute('data-k')||'').replace(/-/g,'');
+      c.style.display = (!q || k.indexOf(q)>=0) ? '' : 'none';
+    });
+  }
+});
 document.getElementById('view').addEventListener('click', e=>{
+  const ct = e.target.closest('[data-ctab]');
+  if(ct){ codesTab = ct.dataset.ctab; render(); return; }
   const itemBtn = e.target.closest('.item-btn');
   if(itemBtn){
     const item = itemBtn.closest('.item');
