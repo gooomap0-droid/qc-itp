@@ -13,5 +13,9 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(e.request).then(res => { const c = res.clone(); caches.open(CACHE).then(k => k.put('./index.html', c)); return res; }).catch(() => caches.match('./index.html')));
     return;
   }
+  if (/\.html?(\?|$)/i.test(new URL(e.request.url).pathname)) {  // the app shell: always fresh, cache only as offline fallback
+    e.respondWith(fetch(e.request).then(res => { const c = res.clone(); caches.open(CACHE).then(k => k.put('./app.html', c)); return res; }).catch(() => caches.match('./app.html')));
+    return;
+  }
   e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request)));
 });
