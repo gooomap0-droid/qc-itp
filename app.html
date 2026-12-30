@@ -497,7 +497,7 @@ function codesListHTML(){
 function treeHTML(nodes, depth){
   return nodes.map(function(n){
     if(Array.isArray(n.systems)){
-      return '<details class="tnode"'+(depth<1?' open':'')+'><summary>'+esc(n.discipline_ar||'')+'<span>'+esc(n.discipline_en||'')+'</span></summary>'+
+      return '<details class="tnode"><summary>'+esc(n.discipline_ar||'')+'<span>'+esc(n.discipline_en||'')+'</span></summary>'+
         '<div class="tkids">'+treeHTML(n.systems, depth+1)+'</div></details>';
     }
     if(Array.isArray(n.subsystems)){
