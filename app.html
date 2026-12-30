@@ -109,6 +109,7 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
   .itp-h .en{font-size:15px}
 }
 
+.mode{flex:0 0 auto;font-family:inherit;font-size:12px;font-weight:700;padding:7px 11px;border-radius:999px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-deep);cursor:pointer;margin-top:-1px}
 .gear{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(16,24,32,.1);padding:0;margin-top:-2px}
 .gear svg{width:18px;height:18px;stroke:var(--accent-deep);fill:none;stroke-width:1.8;stroke-linecap:round}
 .sheet-bg{position:fixed;inset:0;background:rgba(15,23,42,.3);z-index:60;display:flex;align-items:flex-end;justify-content:center}
@@ -134,7 +135,8 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
       <h1>مرجع QC — خطط الفحص</h1>
       <p class="sub">ITP ورقمه وبنوده · ٤ أقسام · دوس على أي بند يفتح ترجمته</p>
     </div>
-    <span class="arts">Made By ARTS · نسخة VIP <b style="color:var(--accent-deep)">v2</b></span>
+    <span class="arts">Made By ARTS</span>
+    <button class="mode" id="modeBtn" type="button">الدليل</button>
     <button class="gear" id="gearBtn" type="button" aria-label="إعدادات النسخة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
   </div>
 </header>
@@ -369,12 +371,22 @@ function render(){
     const sec = SECTIONS.find(s=>s.id===state.tab);
     view.innerHTML = sectionHTML(sec || {id:'x',code:'—',name:'',itps:[]});
   }
+  syncMode();
   try{localStorage.setItem('qc-itp-tab', state.tab);}catch(e){}
 }
 
+let lastSection = 'arch';
+function syncMode(){ const b=document.getElementById('modeBtn'); if(b) b.textContent = state.tab==='guide' ? 'المشروع' : 'الدليل'; }
+document.getElementById('modeBtn').addEventListener('click', ()=>{
+  if(state.tab==='guide'){ state.tab = lastSection || 'arch'; }
+  else { lastSection = state.tab; state.tab='guide'; }
+  state.q=''; document.getElementById('q').value='';
+  render(); window.scrollTo({top:0, behavior:'smooth'});
+});
+
 document.getElementById('tabs').addEventListener('click', e=>{
   const b = e.target.closest('.tab'); if(!b) return;
-  state.tab = b.dataset.tab; state.q=''; document.getElementById('q').value='';
+  state.tab = b.dataset.tab; if(state.tab!=='guide') lastSection=state.tab; state.q=''; document.getElementById('q').value='';
   render();
   window.scrollTo({top:0, behavior:'smooth'});
 });
