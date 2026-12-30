@@ -243,7 +243,9 @@ document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h
   var tplCache=null;
   function getTpl(){
     if(tplCache) return Promise.resolve(tplCache);
-    return fetch('app.html',{cache:'no-cache'}).then(function(r){ return r.text(); }).then(function(t){ tplCache=t; return t; });
+    return fetch('app.html?t='+Date.now(),{cache:'no-store'})
+      .catch(function(){ return fetch('app.html'); })
+      .then(function(r){ return r.text(); }).then(function(t){ tplCache=t; return t; });
   }
 
   function parseData(text, name){
