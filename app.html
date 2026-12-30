@@ -162,7 +162,10 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
 const SECTIONS = __QCDATA__;
 </script>
 <script>
-const TABS = [{id:'guide',code:'دليل',name:'دليل سريع',cls:'accent'}].concat(SECTIONS.map(s=>({id:s.id,code:s.code,name:s.name,cls:s.cls})));
+let TABS = [];
+function buildTabs(){ TABS = [{id:'guide',code:'دليل',name:'دليل سريع',cls:'accent'}].concat(SECTIONS.map(s=>({id:s.id,code:s.code,name:s.name,cls:s.cls}))); }
+function applySections(list){ SECTIONS.length=0; list.forEach(function(x){ SECTIONS.push(x); }); buildTabs(); }
+buildTabs();
 const state = {tab:'arch', q:''};
 
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
@@ -346,8 +349,10 @@ document.addEventListener('click', function(e){
     const v=(inp.value||'').trim();
     if(v.length<4){ err.textContent='اكتب الكود كامل.'; err.hidden=false; return; }
     err.textContent='بيفتح…'; err.hidden=false;
-    unlockWith(v).then(function(){ err.hidden=true; }).catch(function(){
-      err.textContent='الكود غلط. جرّب تاني.'; err.hidden=false; inp.value='';
+    unlockWith(v).then(function(){ err.hidden=true; }).catch(function(ex){
+      err.textContent = (ex && /fetch|network|load/i.test(String(ex && ex.message))) ?
+        'مش قادر أحمّل محتوى المشروع — جرّب تحديث الصفحة.' : 'الكود غلط. جرّب تاني.';
+      err.hidden=false; inp.value='';
     });
   }
 });
