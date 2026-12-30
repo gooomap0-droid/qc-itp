@@ -470,7 +470,8 @@ function codesListHTML(){
   const list = (DOC && DOC.codes) || [];
   if(!list.length) return '<div class="empty">مفيش أكواد محمّلة.</div>';
   return '<div class="cmeta">'+list.length+' كود مستند — دوس على أي كود يفتح تفاصيله.</div>' + list.map(function(r){
-    const code=r[0]||'', en=r[1]||'', ar=r[2]||'', what=r[3]||'', who=r[4]||'', cyc=r[5]||'', disc=r[6]||'', note=r[7]||'';
+    const code=r.code||'', en=r.name_en||'', ar=r.name_ar||'', what=r.what_it_does_ar||'', who=r.issued_by_to_ar||'',
+          cyc=r.role_in_document_cycle_ar||'', disc=(r.disciplines_ar||[]).join(','), note=r.note_ar||'';
     return '<details class="ccard" data-k="'+esc((code+' '+en+' '+ar).toLowerCase())+'">'+
       '<summary><span class="ccode">'+esc(code)+'</span><span class="cname">'+esc(en)+'</span><span class="car">'+esc(ar)+'</span></summary>'+
       '<div class="cbody">'+
@@ -484,16 +485,30 @@ function codesListHTML(){
 }
 function treeHTML(nodes, depth){
   return nodes.map(function(n){
-    const ar=n[0]||'', en=n[1]||'', kids=n[2];
-    if(Array.isArray(kids)){
-      return '<details class="tnode"'+(depth<1?' open':'')+'><summary>'+esc(ar)+'<span>'+esc(en)+'</span></summary>'+
-        '<div class="tkids">'+treeHTML(kids, depth+1)+'</div></details>';
+    if(Array.isArray(n.systems)){
+      return '<details class="tnode"'+(depth<1?' open':'')+'><summary>'+esc(n.discipline_ar||'')+'<span>'+esc(n.discipline_en||'')+'</span></summary>'+
+        '<div class="tkids">'+treeHTML(n.systems, depth+1)+'</div></details>';
     }
-    return '<div class="tleaf"><b>'+esc(en)+'</b> — '+esc(ar)+'</div>';
+    if(Array.isArray(n.subsystems)){
+      return '<details class="tnode"><summary>'+esc(n.system_ar||'')+'<span>'+esc(n.system_en||'')+'</span></summary>'+
+        '<div class="tkids">'+treeHTML(n.subsystems, depth+1)+'</div></details>';
+    }
+    if(Array.isArray(n.element_types)){
+      return '<details class="tnode"><summary>'+esc(n.subsystem_ar||'')+'<span>'+esc(n.subsystem_en||'')+'</span></summary>'+
+        '<div class="tkids">'+n.element_types.map(function(e){ return '<div class="tleaf"><b>'+esc(e.en||'')+'</b> — '+esc(e.ar||'')+'</div>'; }).join('')+'</div></details>';
+    }
+    return '';
   }).join('');
 }
 function codesHTML(){
   if(!DOC) return '<div class="cwrap"><div class="empty">الأكواد جوه المحتوى المقفول. افتح المشروع بكودك الأول.</div></div>';
+  const meta = DOC.meta || {};
+  const cnt = meta.counts || {};
+  const prov = '<div class="cnote" style="margin:0 0 10px">'+
+    'الأسماء الإنجليزية منقولة حرفيًا من بوستر أكواد المستندات. العربي و«بيعمل إيه» والشجرة صياغة داخل التطبيق، مش من مستند رسمي.'+
+    (cnt.codes? ' — '+cnt.codes+' كود، '+cnt.systems+' نظام، '+cnt.subsystems+' نظام فرعي، '+cnt.element_types+' نوع عنصر.' : '')+
+    (meta.duplicate_codes && meta.duplicate_codes.length ? ' في كود مكرر في البوستر: '+meta.duplicate_codes.map(function(x){return x.code+' (×'+x.count+')';}).join('، ')+'.' : '')+
+    '</div>';
   const body = codesTab==='tree'
     ? '<div class="cmeta">الشجرة: تخصص ← نظام ← نظام فرعي ← نوع عنصر. دوس على أي مستوى يفتح اللي تحته.</div>'+treeHTML((DOC.tree||[]),0)
     : codesListHTML();
@@ -502,7 +517,7 @@ function codesHTML(){
       '<div class="cseg"><button type="button" data-ctab="codes" class="'+(codesTab==='codes'?'on':'')+'">الأكواد</button>'+
       '<button type="button" data-ctab="tree" class="'+(codesTab==='tree'?'on':'')+'">الشجرة</button></div>'+
       (codesTab==='codes' ? '<input id="codesQ" type="search" placeholder="دوّر بكود أو اسم… مثال: ITP" value="'+esc(codesQ)+'">' : '')+
-    '</div>'+ body +'</div>';
+    '</div>'+ prov + body +'</div>';
 }
 
 function render(){
