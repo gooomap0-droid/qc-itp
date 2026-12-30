@@ -130,7 +130,7 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
 <main id="view"></main>
 <footer class="f">
   <div class="l"></div>
-  <div>نسخة 1 — مبني من فهرس الـ ITP اللي صوّرته (٣٠ ديسمبر ٢٠٢٦).</div>
+  <div>نسخة ٢ — مبني من فهارس الأقسام الأربعة اللي صوّرها (٣٠ ديسمبر ٢٠٢٦).</div>
   <div>الـ Description الكامل وبنود الـ Clauses جوه صفحات الـ ITP نفسها، لسه مستنيين صورها.</div>
 </footer>
 </div>
@@ -307,6 +307,7 @@ const SECTIONS = [
 },
 {
   id:'mech', code:'MECH', name:'الأنظمة الميكانيكية', cls:'mech',
+  note:'فهرس الميكانيكا وصل كامل — ٥ أنظمة، عناوين بس من غير بنود. كل خطة هتاخد بنودها وترجمتها أول ما تبعت صورة صفحتها.',
   itps:[
     { num:'ITP-1234-322', title:'INSPECTION AND TEST PLAN FOR FIRE FIGHTING SYSTEM', ar:'مكافحة الحريق', clauses:'', note:'', items:[] },
     { num:'ITP-1234-310', title:'INSPECTION AND TEST PLAN FOR CHILLED WATER PIPE SYSTEM', ar:'مياه التبريد (Chilled Water)', clauses:'', note:'', items:[] },
@@ -400,8 +401,10 @@ function itpHTML(itp, openFirst, expandItems){
 }
 
 function sectionHTML(sec){
+  const snote = sec.note ? `<div class="note" style="margin:0 0 12px"><span class="k">i</span><span>${esc(sec.note)}</span></div>` : '';
   return `
     <div class="shead"><h2>${esc(sec.code)} — ${esc(sec.name)}</h2><span class="meta">${itpCount(sec)} خطة · ${itemCount(sec)} بند</span></div>
+    ${snote}
     ${sec.itps.map((itp,i)=>itpHTML(itp, i===0)).join('')}`;
 }
 
