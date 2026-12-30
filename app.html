@@ -400,7 +400,7 @@ function applyPayload(obj){
   DOC = obj.doccodes || null;
   applySections(obj.sections);
   unlocked=true; state.q=''; document.getElementById('q').value='';
-  if(!TABS.some(x=>x.id===state.tab)) state.tab = TABS[1] ? TABS[1].id : 'guide';
+  if(!TABS.some(x=>x.id===state.tab) && state.tab!=='codes') state.tab = TABS[1] ? TABS[1].id : 'guide';
   render(); window.scrollTo({top:0});
 }
 function enroll(pin){
