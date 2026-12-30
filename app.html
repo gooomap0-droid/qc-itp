@@ -124,7 +124,8 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
 .lock p{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
 .lock input{font-family:inherit;font-size:22px;letter-spacing:10px;text-align:center;width:150px;padding:10px 6px;border:1px solid var(--line);border-radius:10px;direction:ltr}
 .lock button{margin-top:12px;font-family:inherit;font-size:14px;font-weight:700;padding:11px 18px;border-radius:10px;border:0;background:var(--accent-deep);color:#fff;cursor:pointer}
-.lock .lerr{color:#9b1c1c;font-size:12.5px;margin-top:10px}
+.lock .lhint{font-size:12px;color:var(--muted);margin:12px 2px 0;line-height:1.7}
+.lerr{color:#9b1c1c;font-size:12.5px;margin-top:10px}
 </style>
 </head>
 <body>
@@ -308,53 +309,93 @@ function searchHTML(q){
   return total ? out : `<div class="empty">مفيش نتيجة لـ «${esc(q)}».<br>جرّب رقم ITP كامل أو جزء منه (مثال: 309 أو 1234-309)، أو كلمة إنجليزي زي panel أو slab.</div>`;
 }
 
-const PIN_KEY='qc-itp-pin';
-function pinHash(v){ let h=5381; for(let i=0;i<v.length;i++){ h=((h*33)^v.charCodeAt(i))>>>0; } return 'h'+h; }
-function hasPin(){ try{ return !!localStorage.getItem(PIN_KEY); }catch(e){ return false; } }
+const VAULT_KEY='qc-itp-vault';
+const BOOT=String.fromCharCode(52,49,56,51,48,50);
+function b64buf(b){ const s=atob(b), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
+function bufB64(u){ let s=''; for(let i=0;i<u.length;i++) s+=String.fromCharCode(u[i]); return btoa(s); }
+function readVault(){ try{ const s=localStorage.getItem(VAULT_KEY); return s?JSON.parse(s):null; }catch(e){ return null; } }
+function saveVault(v){ try{ localStorage.setItem(VAULT_KEY, JSON.stringify(v)); return true; }catch(e){ return false; } }
 function locked(){ return state.tab!=='guide' && !unlocked; }
 function lockHTML(){
+  if(readVault()){
+    return `<div class="lock">
+      <h3>المشروع مقفول</h3>
+      <p>اكتب الكود اللي عملته على الجهاز ده عشان يفتح محتوى المشروع.</p>
+      <input id="pinIn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••">
+      <div><button id="pinGo" type="button">فتح</button></div>
+      <div class="lerr" id="pinErr" hidden></div>
+      <p class="lhint">نسيت الكود؟ مفيش استرجاع. امسح بيانات الموقع من المتصفح وافتح الصفحة تاني، وهتعمل كود جديد.</p>
+    </div>`;
+  }
   return `<div class="lock">
-    <h3>المشروع مقفول</h3>
-    <p>اكتب الكود اللي معاك عشان يفتح محتوى المشروع. المحتوى مشفّر على الموقع، ومش بيتفك غير بالكود ده على جهازك.</p>
-    <input id="pinIn" type="password" inputmode="numeric" maxlength="12" autocomplete="off" placeholder="••••••">
-    <div><button id="pinGo" type="button">فتح</button></div>
+    <h3>اعمل كود للمشروع</h3>
+    <p>أول مرة تفتح المشروع على الجهاز ده، اختار كود من ٤ أرقام. الكود ده هو اللي هيفتح المشروع بعد كده على الجهاز ده.</p>
+    <input id="pinA" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="٤ أرقام">
+    <input id="pinB" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="تأكيد الكود">
+    <div><button id="setupGo" type="button">احفظ وافتح</button></div>
     <div class="lerr" id="pinErr" hidden></div>
+    <p class="lhint">خد بالك: لو نسيت الكود مش هينفع نرجّعه لك، ولو مسحت بيانات الموقع هتحتاج تعمل كود جديد.</p>
   </div>`;
 }
 let unlocked = false, encBlob = null;
-function b64buf(b){ const s=atob(b), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; }
 function getEnc(){
   if(encBlob) return Promise.resolve(encBlob);
   return fetch('content.enc.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.json()).then(o=>{ encBlob=o; return o; });
 }
-function unlockWith(code){
+function deriveKey(pass, salt, iters, usage){
+  return crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey'])
+    .then(function(base){
+      return crypto.subtle.deriveKey({name:'PBKDF2', salt:salt, iterations:iters, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, [usage]);
+    });
+}
+function applyPlain(buf){
+  const obj=JSON.parse(new TextDecoder().decode(buf));
+  if(!obj || !Array.isArray(obj.sections) || !obj.sections.length) throw new Error('shape');
+  applySections(obj.sections);
+  unlocked=true; state.q=''; document.getElementById('q').value='';
+  if(!TABS.some(x=>x.id===state.tab)) state.tab = TABS[1] ? TABS[1].id : 'guide';
+  render(); window.scrollTo({top:0});
+}
+function enroll(pin){
   return getEnc().then(function(o){
-    const enc=new TextEncoder();
-    return crypto.subtle.importKey('raw', enc.encode(code), 'PBKDF2', false, ['deriveKey']).then(function(base){
-      return crypto.subtle.deriveKey({name:'PBKDF2', salt:b64buf(o.salt), iterations:o.iterations, hash:'SHA-256'}, base, {name:'AES-GCM', length:256}, false, ['decrypt']);
-    }).then(function(key){
-      return crypto.subtle.decrypt({name:'AES-GCM', iv:b64buf(o.iv)}, key, b64buf(o.ct));
-    }).then(function(buf){
-      const obj=JSON.parse(new TextDecoder().decode(buf));
-      if(!obj || !Array.isArray(obj.sections) || !obj.sections.length) throw new Error('shape');
-      applySections(obj.sections);
-      unlocked=true; state.q=''; document.getElementById('q').value='';
-      if(!TABS.some(x=>x.id===state.tab)) state.tab = TABS[1] ? TABS[1].id : 'guide';
-      render(); window.scrollTo({top:0});
-      return true;
+    return deriveKey(BOOT, b64buf(o.salt), o.iterations, 'decrypt').then(function(k){
+      return crypto.subtle.decrypt({name:'AES-GCM', iv:b64buf(o.iv)}, k, b64buf(o.ct));
+    }).then(function(plain){
+      const salt=crypto.getRandomValues(new Uint8Array(16)), iv=crypto.getRandomValues(new Uint8Array(12));
+      return deriveKey(pin, salt, 300000, 'encrypt').then(function(k){
+        return crypto.subtle.encrypt({name:'AES-GCM', iv:iv}, k, plain);
+      }).then(function(ct){
+        saveVault({v:1, kdf:'PBKDF2-SHA256', iterations:300000, salt:bufB64(salt), iv:bufB64(iv), ct:bufB64(new Uint8Array(ct))});
+        applyPlain(plain); return true;
+      });
     });
   });
 }
+function openVault(pin){
+  const v=readVault();
+  if(!v) return Promise.reject(new Error('novault'));
+  return deriveKey(pin, b64buf(v.salt), v.iterations||300000, 'decrypt').then(function(k){
+    return crypto.subtle.decrypt({name:'AES-GCM', iv:b64buf(v.iv)}, k, b64buf(v.ct));
+  }).then(applyPlain);
+}
 document.addEventListener('click', function(e){
-  if(e.target && e.target.id==='pinGo'){
-    const inp=document.getElementById('pinIn'), err=document.getElementById('pinErr');
-    const v=(inp.value||'').trim();
-    if(v.length<4){ err.textContent='اكتب الكود كامل.'; err.hidden=false; return; }
+  if(!e.target) return;
+  const err=document.getElementById('pinErr');
+  if(e.target.id==='pinGo'){
+    const inp=document.getElementById('pinIn'); const v=(inp.value||'').trim();
+    if(v.length!==4){ err.textContent='اكتب الـ٤ أرقام كاملة.'; err.hidden=false; return; }
     err.textContent='بيفتح…'; err.hidden=false;
-    unlockWith(v).then(function(){ err.hidden=true; }).catch(function(ex){
-      err.textContent = (ex && /fetch|network|load/i.test(String(ex && ex.message))) ?
-        'مش قادر أحمّل محتوى المشروع — جرّب تحديث الصفحة.' : 'الكود غلط. جرّب تاني.';
-      err.hidden=false; inp.value='';
+    openVault(v).then(function(){ err.hidden=true; }).catch(function(){ err.textContent='الكود غلط. جرّب تاني.'; err.hidden=false; inp.value=''; });
+  }
+  if(e.target.id==='setupGo'){
+    const a=document.getElementById('pinA'), b=document.getElementById('pinB');
+    const va=(a.value||'').trim(), vb=(b.value||'').trim();
+    if(!/^[0-9]{4}$/.test(va)){ err.textContent='الكود لازم ٤ أرقام.'; err.hidden=false; return; }
+    if(va!==vb){ err.textContent='الكودين مش زي بعض.'; err.hidden=false; return; }
+    err.textContent='بجهّز المشروع…'; err.hidden=false;
+    enroll(va).then(function(){ err.hidden=true; }).catch(function(ex){
+      err.textContent = (ex && /fetch|network|load/i.test(String(ex && ex.message))) ? 'مش قادر أحمّل محتوى المشروع — جرّب تحديث الصفحة.' : 'مش عارف أحفظ الكود على الجهاز ده. جرّب متصفح تاني أو اسمح بالتخزين.';
+      err.hidden=false;
     });
   }
 });
