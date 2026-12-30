@@ -19,7 +19,9 @@ html,body{margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.7;padding-bottom:40px}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px}
 header.top{padding:20px 0 6px}
-.brand{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:flex-start;gap:8px}
+.brand>div{flex:1 1 auto;min-width:0}
+.brand .arts{flex:0 0 auto}
 h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.2px}
 .sub{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
 .arts{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap;background:#fff}
@@ -49,8 +51,7 @@ h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.2px}
 body.vip #page{display:none!important}
 #vipView{position:fixed;inset:0;z-index:60;background:#fff}
 #vipView iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
-header.top{position:relative}
-.gear{position:absolute;top:10px;inset-inline-start:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(16,24,32,.1);padding:0}
+.gear{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(16,24,32,.1);padding:0;margin-top:-2px}
 .gear svg{width:18px;height:18px;stroke:var(--accent-deep);fill:none;stroke-width:1.8;stroke-linecap:round}
 .sheet-bg{position:fixed;inset:0;background:rgba(15,23,42,.3);z-index:80;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:#fff;width:100%;max-width:440px;border-radius:16px 16px 0 0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(16,24,32,.2)}
@@ -79,9 +80,9 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
       <p class="sub">دليل عام: يعني إيه ITP، وأنواع الفحص، وإزاي تراجع WIR عليه</p>
     </div>
     <span class="arts">Made By ARTS</span>
+    <button class="gear" id="pGear" type="button" aria-label="إعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
   </div>
-  <button class="gear" id="pGear" type="button" aria-label="إعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
-</header>
+  </header>
 
 <div class="sheet-bg" id="pSheet" hidden><div class="sheet">
   <h3>إعدادات النسخة</h3>
