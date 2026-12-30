@@ -25,12 +25,14 @@ body{
 }
 .wrap{max-width:760px;margin:0 auto;padding:0 14px}
 /* header */
-header.top{padding:20px 0 10px}
-.brand{display:flex;align-items:flex-start;gap:8px}
-.brand>div{flex:1 1 auto;min-width:0}
-.brand .arts{flex:0 0 auto}
-h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.2px}
-.sub{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+header.top{padding:18px 0 8px;display:flex;flex-direction:column;gap:10px}
+.htext{min-width:0;width:100%}
+h1{font-size:20px;line-height:1.35;margin:0;font-weight:700;letter-spacing:-.2px;overflow-wrap:anywhere}
+.sub{margin:4px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
+.hctl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hctl .arts{order:1}
+.hctl .gear{order:2;margin-inline-start:auto;margin-top:0}
+.hctl .mode{order:0;margin-top:0}
 .arts{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap;background:#fff}
 /* toolbar */
 .toolbar{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 78%,rgba(246,247,246,0));padding:8px 0 10px;margin-top:6px}
@@ -168,14 +170,14 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
 <body>
 <div class="wrap">
 <header class="top">
-  <div class="brand">
-    <div>
-      <h1>مرجع QC — خطط الفحص</h1>
-      <p class="sub">ITP ورقمه وبنوده · ٤ أقسام · دوس على أي بند يفتح ترجمته</p>
-    </div>
-    <span class="arts">Made By ARTS</span>
-    <button class="mode" id="codesBtn" type="button">الأكواد</button>
+  <div class="htext">
+    <h1>مرجع QC — خطط الفحص</h1>
+    <p class="sub">ITP ورقمه وبنوده · ٤ أقسام · دوس على أي بند يفتح ترجمته</p>
+  </div>
+  <div class="hctl">
     <button class="mode" id="modeBtn" type="button">الدليل</button>
+    <button class="mode" id="codesBtn" type="button">الأكواد</button>
+    <span class="arts">Made By ARTS</span>
     <button class="gear" id="gearBtn" type="button" aria-label="إعدادات النسخة"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
   </div>
 </header>
