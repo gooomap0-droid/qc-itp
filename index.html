@@ -46,6 +46,13 @@ h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.2px}
 .priv p.hint{margin:0 0 11px;font-size:12.5px;color:var(--muted);line-height:1.6}
 .priv .btnrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 [hidden]{display:none!important}
+body.vip #page{display:none!important}
+#vipView{position:fixed;inset:0;z-index:60;background:#fff}
+#vipView iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
+#vipBar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline-start:10px;display:flex;gap:6px;z-index:70;opacity:.72}
+#vipBar>*{font-family:inherit;font-size:11px;line-height:1;padding:7px 10px;border-radius:999px;border:1px solid var(--accent-line);background:rgba(255,255,255,.95);color:var(--accent-deep);font-weight:700;cursor:pointer;box-shadow:0 1px 6px rgba(16,24,32,.14)}
+#vipBar label{position:relative;overflow:hidden;display:inline-block}
+#vipBar input[type=file]{position:absolute;inset-inline-start:0;bottom:0;width:1px;height:1px;opacity:.01;border:0;padding:0}
 .btn{display:inline-flex;align-items:center;gap:7px;background:var(--accent-deep);color:#fff;border:0;border-radius:10px;padding:10px 15px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .btn.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
 .btn input[type=file]{position:absolute;inset-inline-start:0;bottom:0;width:1px;height:1px;opacity:.01;border:0;padding:0}
@@ -59,7 +66,7 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="page">
 <header class="top">
   <div class="brand">
     <div>
@@ -75,19 +82,17 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
 </div>
 
 <div class="priv">
-  <h2>نسختك الخاصة</h2>
-  <p class="hint" id="privHint">لو معاك ملف نسختك الكاملة على الموبايل، اختاره من هنا وهيتفتح جوه الصفحة. الملف بيتقرأ على جهازك بس — مش بيترفع ولا بيتخزن على أي سيرفر.</p>
+  <h2>نسختك الخاصة — VIP</h2>
+  <p class="hint" id="privHint">لو معاك ملف نسختك الكاملة على الموبايل، اختاره من هنا وهيفتح على طول على الشاشة كلها. الملف بيتقرأ على جهازك بس — مش بيترفع ولا بيتخزن على أي سيرفر.</p>
   <div class="btnrow">
     <label class="btn" id="privPick" for="privFile"><span id="privPickText">افتح نسختك الخاصة</span>
       <input id="privFile" type="file" accept=".html,.htm,text/html">
     </label>
+    <button id="privOpen" class="btn ghost" type="button" hidden>افتح النسخة</button>
     <button id="privRemove" class="btn ghost" type="button" hidden>مسح النسخة</button>
   </div>
   <p id="privStatus" class="status" hidden></p>
   <p id="privErr" class="err" hidden></p>
-  <div id="privFrameWrap" class="frame" hidden>
-    <iframe id="privFrame" title="نسختك الخاصة" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
-  </div>
 </div>
 
 <div id="guideList">
@@ -200,133 +205,123 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
   <div>للاستخدام الشخصي كمرجع سريع.</div>
 </footer>
 </div>
+<div id="vipView" hidden>
+  <iframe id="vipFrame" title="نسختك VIP" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
+  <div id="vipBar">
+    <label id="vipPick" for="vipFile">تغيير<input id="vipFile" type="file" accept=".html,.htm,text/html"></label>
+    <button id="vipBack" type="button">رجوع</button>
+    <button id="vipRemove" type="button">مسح</button>
+  </div>
+</div>
+
 <script>
 document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h.closest('.card').classList.toggle('open')));
 
 (function(){
-  var input = document.getElementById('privFile');
-  var frame = document.getElementById('privFrame');
-  var wrap = document.getElementById('privFrameWrap');
-  var err = document.getElementById('privErr');
-  var statusEl = document.getElementById('privStatus');
-  var removeBtn = document.getElementById('privRemove');
-  var pickText = document.getElementById('privPickText');
-  var hint = document.getElementById('privHint');
-  var guide = document.getElementById('guideList');
-  var url = null;
-  var DB = 'qc-private', STORE = 'files', KEY = 'current';
+  var DB='qc-private', STORE='files', KEY='current';
+  var el=function(id){ return document.getElementById(id); };
+  var pickText=el('privPickText'), hint=el('privHint'), statusEl=el('privStatus'), err=el('privErr'),
+      openBtn=el('privOpen'), removeBtn=el('privRemove'), vipView=el('vipView'), vipFrame=el('vipFrame'),
+      guide=el('guideList');
+  var stored=null, url=null, viewing=false;
 
-  function revoke(){ if(url){ URL.revokeObjectURL(url); url = null; } }
-  function fail(msg){ err.textContent = msg; err.hidden = false; }
+  function revoke(){ if(url){ URL.revokeObjectURL(url); url=null; } }
   function stamp(ms){
-    var d = new Date(ms);
-    var p = function(n){ return (n < 10 ? '0' : '') + n; };
-    return d.getDate() + '/' + (d.getMonth() + 1) + '/' + d.getFullYear() + ' · ' + p(d.getHours()) + ':' + p(d.getMinutes());
+    var d=new Date(ms), p=function(n){ return (n<10?'0':'')+n; };
+    return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes());
   }
-  function isOurs(text){
-    return text.indexOf('مرجع QC') !== -1 && text.indexOf('const SECTIONS') !== -1;
-  }
+  function isOurs(t){ return t.indexOf('مرجع QC')!==-1 && t.indexOf('const SECTIONS')!==-1; }
 
   function db(){
     return new Promise(function(res, rej){
       if(!window.indexedDB) return rej('no-idb');
-      var r = indexedDB.open(DB, 1);
-      r.onupgradeneeded = function(){ if(!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); };
-      r.onsuccess = function(){ res(r.result); };
-      r.onerror = function(){ rej(r.error); };
+      var r=indexedDB.open(DB,1);
+      r.onupgradeneeded=function(){ if(!r.result.objectStoreNames.contains(STORE)) r.result.createObjectStore(STORE); };
+      r.onsuccess=function(){ res(r.result); };
+      r.onerror=function(){ rej(r.error); };
     });
   }
-  function dbGet(){
-    return db().then(function(d){
-      return new Promise(function(res, rej){
-        var t = d.transaction(STORE, 'readonly').objectStore(STORE).get(KEY);
-        t.onsuccess = function(){ res(t.result || null); };
-        t.onerror = function(){ rej(t.error); };
-      });
-    });
-  }
-  function dbPut(rec){
-    return db().then(function(d){
-      return new Promise(function(res, rej){
-        var t = d.transaction(STORE, 'readwrite').objectStore(STORE).put(rec, KEY);
-        t.onsuccess = function(){ res(true); };
-        t.onerror = function(){ rej(t.error); };
-      });
-    });
-  }
-  function dbDel(){
-    return db().then(function(d){
-      return new Promise(function(res){
-        var t = d.transaction(STORE, 'readwrite').objectStore(STORE).delete(KEY);
-        t.onsuccess = function(){ res(true); };
-        t.onerror = function(){ res(false); };
-      });
-    });
+  function dbGet(){ return db().then(function(d){ return new Promise(function(res,rej){
+      var t=d.transaction(STORE,'readonly').objectStore(STORE).get(KEY);
+      t.onsuccess=function(){ res(t.result||null); }; t.onerror=function(){ rej(t.error); }; }); }); }
+  function dbPut(rec){ return db().then(function(d){ return new Promise(function(res,rej){
+      var t=d.transaction(STORE,'readwrite').objectStore(STORE).put(rec,KEY);
+      t.onsuccess=function(){ res(true); }; t.onerror=function(){ rej(t.error); }; }); }); }
+  function dbDel(){ return db().then(function(d){ return new Promise(function(res){
+      var t=d.transaction(STORE,'readwrite').objectStore(STORE).delete(KEY);
+      t.onsuccess=function(){ res(true); }; t.onerror=function(){ res(false); }; }); }); }
+
+  function fail(m){
+    if(viewing){ viewing=false; render(); }
+    err.textContent=m; err.hidden=false;
   }
 
-  function showEmpty(){
-    revoke();
-    frame.removeAttribute('src');
-    wrap.hidden = true;
-    guide.hidden = false;
-    removeBtn.hidden = true;
-    statusEl.hidden = true;
-    pickText.textContent = 'افتح نسختك الخاصة';
-    hint.textContent = 'لو معاك ملف نسختك الكاملة على الموبايل، اختاره من هنا وهيتفتح جوه الصفحة. الملف بيتقرأ على جهازك بس — مش بيترفع ولا بيتخزن على أي سيرفر.';
-  }
-
-  function showLoaded(text, name, savedAt, persisted){
-    revoke();
-    url = URL.createObjectURL(new Blob([text], {type:'text/html'}));
-    frame.src = url;
-    wrap.hidden = false;
-    guide.hidden = true;
-    removeBtn.hidden = false;
-    pickText.textContent = 'تغيير الملف';
-    err.hidden = true;
-    if(persisted){
-      statusEl.textContent = 'نسختك محفوظة على جهازك' + (savedAt ? ' · آخر تحديث ' + stamp(savedAt) : '') + ' — بتفتح لوحدها كل مرة.';
-      statusEl.hidden = false;
-      hint.textContent = 'الملف بيتقرأ ويتخزن في المتصفح على جهازك بس — مش بيترفع ولا بيتخزن على أي سيرفر.';
+  function render(){
+    if(viewing && stored){
+      revoke();
+      url=URL.createObjectURL(new Blob([stored.text],{type:'text/html'}));
+      vipFrame.src=url;
+      vipView.hidden=false;
+      document.body.classList.add('vip');
+      guide.hidden=true;
     } else {
-      statusEl.hidden = true;
+      vipView.hidden=true;
+      document.body.classList.remove('vip');
+      vipFrame.removeAttribute('src');
+      revoke();
+      guide.hidden=false;
+    }
+    var has=!!stored;
+    pickText.textContent = has ? 'تغيير الملف' : 'افتح نسختك الخاصة';
+    openBtn.hidden = !(has && !viewing);
+    removeBtn.hidden = !has;
+    if(has){
+      statusEl.textContent='نسختك VIP محفوظة على جهازك'+(stored.savedAt?' · آخر تحديث '+stamp(stored.savedAt):'')+' — بتفتح لوحدها كل مرة.';
+      statusEl.hidden=false;
+      hint.textContent='الملف بيتقرأ ويتخزن في المتصفح على جهازك بس — مش بيترفع ولا بيتخزن على أي سيرفر.';
+    } else {
+      statusEl.hidden=true;
+      hint.textContent='لو معاك ملف نسختك الكاملة على الموبايل، اختاره من هنا وهيفتح على طول على الشاشة كلها. الملف بيتقرأ على جهازك بس — مش بيترفع ولا بيتخزن على أي سيرفر.';
     }
   }
 
-  input.addEventListener('change', function(){
-    var f = this.files && this.files[0];
-    err.hidden = true;
-    if(!f) return;
-    var okType = /\.html?$/i.test(f.name) || f.type === 'text/html';
-    if(!okType){ fail('الملف لازم يكون صفحة HTML — اختار ملف بآخره .html.'); this.value = ''; return; }
-    if(f.size > 6 * 1024 * 1024){ fail('الملف كبير أكتر من اللازم.'); this.value = ''; return; }
-    var reader = new FileReader();
-    reader.onerror = function(){ fail('مش قادر أقرا الملف — جرّب تختاره تاني.'); };
-    reader.onload = function(){
-      var text = String(reader.result || '');
-      if(!isOurs(text)){ fail('الملف ده مش نسخة من التطبيق.'); return; }
-      var savedAt = Date.now();
-      dbPut({text: text, name: f.name, savedAt: savedAt}).then(function(){
-        showLoaded(text, f.name, savedAt, true);
-      }).catch(function(){
-        showLoaded(text, f.name, savedAt, false);
-      });
+  function takeFile(f){
+    err.hidden=true;
+    var okType=/\.html?$/i.test(f.name)||f.type==='text/html';
+    if(!okType){ fail('الملف لازم يكون صفحة HTML — اختار ملف بآخره .html.'); return; }
+    if(f.size>6*1024*1024){ fail('الملف كبير أكتر من اللازم.'); return; }
+    var r=new FileReader();
+    r.onerror=function(){ fail('مش قادر أقرا الملف — جرّب تختاره تاني.'); };
+    r.onload=function(){
+      var t=String(r.result||'');
+      if(!isOurs(t)){ fail('الملف ده مش نسخة من التطبيق.'); return; }
+      var rec={text:t, name:f.name, savedAt:Date.now()};
+      dbPut(rec).then(function(){ stored=rec; viewing=true; render(); },
+                      function(){ stored=rec; viewing=true; render(); });
     };
-    reader.readAsText(f, 'utf-8');
-    this.value = '';
-  });
+    r.readAsText(f,'utf-8');
+  }
 
-  removeBtn.addEventListener('click', function(){
-    dbDel().then(showEmpty, showEmpty);
-  });
+  function bindInput(id){
+    var inp=el(id);
+    if(inp) inp.addEventListener('change', function(){ var f=this.files&&this.files[0]; this.value=''; if(f) takeFile(f); });
+  }
+  bindInput('privFile'); bindInput('vipFile');
+
+  openBtn.addEventListener('click', function(){ if(stored){ viewing=true; render(); } });
+  el('vipBack').addEventListener('click', function(){ viewing=false; render(); window.scrollTo(0,0); });
+  function doRemove(){ dbDel().then(function(){ stored=null; viewing=false; render(); },
+                                   function(){ stored=null; viewing=false; render(); }); }
+  removeBtn.addEventListener('click', doRemove);
+  el('vipRemove').addEventListener('click', doRemove);
 
   window.addEventListener('pagehide', revoke);
 
-  // auto-open the stored copy on every visit
   dbGet().then(function(rec){
-    if(rec && rec.text && isOurs(rec.text)) showLoaded(rec.text, rec.name, rec.savedAt, true);
-    else if(rec) dbDel();
-  }).catch(function(){});
+    if(rec && rec.text && isOurs(rec.text)){ stored=rec; viewing=true; render(); }
+    else if(rec){ dbDel(); render(); }
+    else render();
+  }).catch(function(){ render(); });
 })();
 </script>
 </body>
