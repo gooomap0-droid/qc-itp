@@ -4,109 +4,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f6f7f6">
-<title>مرجع QC — ITP | ARTS</title>
-<link rel="manifest" href='data:application/manifest+json,{"name":"مرجع QC — ITP","short_name":"QC ITP","start_url":"./","display":"standalone","background_color":"%23f6f7f6","theme_color":"%230f766e"}'>
+<title>دليل QC — خطط الفحص (ITP) | ARTS</title>
 <style>
-:root{
-  --bg:#f6f7f6; --card:#ffffff; --line:#e4e7e5; --line2:#eef0ee;
-  --ink:#14181c; --ink2:#3d454c; --muted:#6b7480; --accent:#0f766e; --accent-soft:#e6f2f0;
-  --arch:#b45309; --arch-soft:#fdf3e3;
-  --civil:#0369a1; --civil-soft:#e7f2fa;
-  --elec:#b91c1c; --elec-soft:#fdeaea;
-  --mech:#0f766e; --mech-soft:#e6f2f0;
-  --radius:14px; --shadow:0 1px 2px rgba(16,24,32,.05),0 6px 18px rgba(16,24,32,.05);
-}
+:root{--bg:#f6f7f6;--card:#fff;--line:#e4e7e5;--line2:#eef0ee;--ink:#14181c;--ink2:#3d454c;--muted:#6b7480;--accent:#0f766e;--accent-soft:#e6f2f0;--radius:14px;--shadow:0 1px 2px rgba(16,24,32,.05),0 6px 18px rgba(16,24,32,.05)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-body{
-  background:var(--bg); color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
-  font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
-  padding-bottom:40px;
-}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.7;padding-bottom:40px}
 .wrap{max-width:760px;margin:0 auto;padding:0 14px}
-/* header */
-header.top{padding:20px 0 10px}
+header.top{padding:20px 0 6px}
 .brand{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
 h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.2px}
-.sub{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.sub{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
 .arts{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap;background:#fff}
-/* toolbar */
-.toolbar{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 78%,rgba(246,247,246,0));padding:8px 0 10px;margin-top:6px}
-.searchbox{position:relative}
-.searchbox input{
-  width:100%;padding:11px 38px 11px 14px;border:1px solid var(--line);border-radius:12px;
-  background:#fff;font-size:14.5px;font-family:inherit;color:var(--ink);outline:none;
-}
-.searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.searchbox .ico{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{
-  flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink2);
-  padding:7px 13px;border-radius:999px;font-size:13px;font-family:inherit;font-weight:600;cursor:pointer;
-  display:flex;align-items:center;gap:6px;
-}
-.tab .n{font-size:11px;color:var(--muted);font-weight:500}
-.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tab[aria-selected="true"] .n{color:rgba(255,255,255,.65)}
-/* section head */
-.shead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 2px 10px}
-.shead h2{font-size:15px;margin:0;font-weight:700}
-.shead .meta{font-size:12px;color:var(--muted)}
-/* itp card */
-.itp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
-.itp-h{padding:13px 14px 11px;cursor:pointer;display:flex;gap:11px;align-items:flex-start}
-.dot{width:9px;height:9px;border-radius:50%;margin-top:7px;flex:0 0 auto}
-.itp-h .ttl{flex:1;min-width:0}
-.itp-h .en{font-weight:700;font-size:14.5px;direction:ltr;text-align:right;line-height:1.35}
-.itp-h .ar{font-size:12.5px;color:var(--ink2);margin-top:2px}
-.codes{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.code{
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;direction:ltr;
-  background:#f4f5f4;border:1px solid var(--line2);color:var(--ink2);border-radius:6px;padding:2px 6px;
-}
-.code.cl{background:var(--accent-soft);border-color:#cfe5e1;color:#0b5a54}
-.code.fm{background:#fff;border-style:dashed}
-.chev{color:var(--muted);font-size:12px;margin-top:4px;transition:transform .18s;flex:0 0 auto}
-.itp.open .chev{transform:rotate(180deg)}
-.itp-b{display:none;border-top:1px solid var(--line2)}
-.itp.open .itp-b{display:block}
-/* items */
-.item{border-bottom:1px solid var(--line2)}
-.item:last-child{border-bottom:0}
-.item-btn{
-  width:100%;background:none;border:0;padding:11px 14px;text-align:right;font-family:inherit;font-size:13.5px;
-  color:var(--ink);cursor:pointer;display:flex;gap:9px;align-items:flex-start;justify-content:space-between;line-height:1.5;
-}
-.item-btn .en{flex:1;direction:ltr;text-align:right}
-.item-btn .plus{color:var(--muted);font-size:15px;line-height:1.2;flex:0 0 auto;width:14px;text-align:center}
-.item.on .item-btn .plus{color:var(--accent)}
-.tr{display:none;padding:0 14px 12px;background:#fbfcfb}
-.item.on .tr{display:block}
-.tr .ar{font-size:13.5px;color:var(--ink2);background:#fff;border:1px solid var(--line2);border-right:3px solid var(--accent);border-radius:8px;padding:9px 11px}
-.tr .c{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--muted);direction:ltr;margin-top:6px}
-/* notes */
-.note{display:flex;gap:8px;font-size:12px;color:#7a5a12;background:#fdf7e7;border:1px solid #f3e3b8;border-radius:10px;padding:9px 11px;margin:0 14px 12px}
-.note .k{flex:0 0 auto}
-.pending{font-size:12.5px;color:var(--muted);padding:12px 14px;background:#fbfcfb}
-/* guide */
-.guide{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
-.guide-h{padding:13px 14px;display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:700;font-size:14px}
-.guide-b{display:none;padding:0 14px 14px;border-top:1px solid var(--line2)}
-.guide.open .guide-b{display:block}
-.guide-b dl{margin:10px 0 0}
-.guide-b dt{font-weight:700;font-size:13px;margin-top:9px}
-.guide-b dd{margin:1px 0 0;font-size:13px;color:var(--ink2)}
-/* empty */
-.empty{text-align:center;color:var(--muted);font-size:13.5px;padding:26px 10px}
-footer.f{padding:22px 4px 10px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.8}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin:12px 0;overflow:hidden}
+.card-h{padding:13px 14px;display:flex;align-items:center;gap:10px;cursor:pointer}
+.card-h .t{flex:1;font-weight:700;font-size:14.5px}
+.card-h .chev{color:var(--muted);font-size:12px;transition:transform .18s}
+.card.open .chev{transform:rotate(180deg)}
+.card-b{display:none;padding:0 14px 14px;border-top:1px solid var(--line2)}
+.card.open .card-b{display:block}
+.card-b p{margin:10px 0 0;font-size:13.5px;color:var(--ink2)}
+.card-b ul{margin:8px 0 0;padding-inline-start:18px;font-size:13.5px;color:var(--ink2)}
+.card-b li{margin:5px 0}
+.card-b dl{margin:8px 0 0}
+.card-b dt{font-weight:700;font-size:13px;margin-top:10px}
+.card-b dd{margin:1px 0 0;font-size:13.5px;color:var(--ink2)}
+.tag{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;direction:ltr;background:var(--accent-soft);border:1px solid #cfe5e1;color:#0b5a54;border-radius:6px;padding:2px 6px}
+.en{direction:ltr;text-align:right;display:inline-block}
+.lead{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 14px;font-size:13px;color:var(--ink2);margin:12px 0}
+.lead b{color:var(--ink)}
+footer.f{padding:18px 4px 10px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.8}
 footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
-@media (min-width:720px){
-  body{font-size:15.5px}
-  h1{font-size:23px}
-  .itp-h .en{font-size:15px}
-}
+@media (min-width:720px){body{font-size:15.5px}h1{font-size:23px}.card-h .t{font-size:15px}}
 </style>
 </head>
 <body>
@@ -114,368 +43,128 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
 <header class="top">
   <div class="brand">
     <div>
-      <h1>مرجع QC — خطط الفحص</h1>
-      <p class="sub">ITP ورقمه وبنوده · ٤ أقسام · دوس على أي بند يفتح ترجمته</p>
+      <h1>دليل QC — خطط الفحص (ITP)</h1>
+      <p class="sub">دليل عام: يعني إيه ITP، وأنواع الفحص، وإزاي تراجع WIR عليه</p>
     </div>
     <span class="arts">Made By ARTS</span>
   </div>
 </header>
-<div class="toolbar">
-  <div class="searchbox">
-    <input id="q" type="search" placeholder="دوّر برقم ITP أو بكلمة… مثال: Panel Board" autocomplete="off">
-    <span class="ico">⌕</span>
-  </div>
-  <div class="tabs" id="tabs" role="tablist"></div>
+
+<div class="lead">
+  <b>دليل عام مش خاص بمشروع.</b> مفيش فيه أسماء مشاريع ولا أرقام مستندات ولا نصوص بنود. أي خطة أو فورم بيخص مشروع لازم يتخزن ويتنقل من مكانه الرسمي، مش على صفحة عامة.
 </div>
-<main id="view"></main>
+
+<div class="card open">
+  <div class="card-h"><span class="t">إيه هو الـ ITP؟</span><span class="chev">▾</span></div>
+  <div class="card-b">
+    <p><span class="tag">ITP</span> = <span class="en">Inspection and Test Plan</span> — خطة الفحص والاختبار. وثيقة لكل نشاط أو نظام، بتقول أربع حاجات:</p>
+    <ul>
+      <li>إيه اللي بيتفحص، وفي أنهي مرحلة من الشغل.</li>
+      <li>مين اللي بيفحص: QC بس، ولا الاستشاري أو المالك كمان.</li>
+      <li>حسب أي بند في المواصفة أو الكود.</li>
+      <li>إيه السجل أو الشيك ليست اللي بيتوقّع ويتأرشف بعد الفحص.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-h"><span class="t">الـ ITP بيتكوّن من إيه؟</span><span class="chev">▾</span></div>
+  <div class="card-b">
+    <dl>
+      <dt>البنود (Activities / Items)</dt>
+      <dd>كل بند = عملية واحدة بتتفحص في مرحلة معينة.</dd>
+      <dt>مرجع المواصفة (Spec / Clause)</dt>
+      <dd>رقم البند في المواصفة اللي بيحدد المقبول والغير مقبول.</dd>
+      <dt>نوع الفحص (Inspection Type)</dt>
+      <dd>Hold / Witness / Review / Surveillance.</dd>
+      <dt>المسؤولية (Responsibility)</dt>
+      <dd>مين بيفحص ومين بيشهد: المقاول، الاستشاري، المالك.</dd>
+      <dt>السجل (Record / Checklist)</dt>
+      <dd>الفورم اللي بيتعبّى ويتوقّع، واللي على أساسه بيتقفل البند.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-h"><span class="t">أنواع الفحص: Hold و Witness</span><span class="chev">▾</span></div>
+  <div class="card-b">
+    <dl>
+      <dt>Hold Point</dt>
+      <dd>نقطة توقف: مينفعش الشغل يكمّل قبل ما حد يوافق كتابةً. لو اتغطّى قبل الموافقة، بيتعمل له فك أو اختبار تاني.</dd>
+      <dt>Witness Point</dt>
+      <dd>إشعار إن فيه فحص هيحصل؛ لو محدش حضر، الشغل بيكمّل عادي والسجل بيتم بملاحظة الغياب.</dd>
+      <dt>Review</dt>
+      <dd>مراجعة ورق وسجلات، مش حضور على الأرض.</dd>
+      <dt>Surveillance</dt>
+      <dd>متابعة دورية من غير إشعار مسبق.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-h"><span class="t">مراحل الشغل: First / Second / Third fix</span><span class="chev">▾</span></div>
+  <div class="card-b">
+    <dl>
+      <dt>First fix — التمديد الأول</dt>
+      <dd>المواسير والعلب والمسارات جوه الحيطة والسقف قبل التغطية. بعد التغطية مش بتتشاف، فغالبًا بتكون Hold Point.</dd>
+      <dt>Second fix — التركيب التاني</dt>
+      <dd>بعد التشطيب: توصيل الأجهزة واللمبات والكوابل النهائية.</dd>
+      <dt>Third fix — التركيب الثالث</dt>
+      <dd>الأجهزة النهائية: المفاتيح والبرايز والوشوش.</dd>
+      <dt>Void closure — إغلاق الفراغات</dt>
+      <dd>إغلاق الفراغ بين السقف المعلّق والسقف الخرساني. ده اللي بيمنع انتشار الحريق والدخان جوه السقف.</dd>
+    </dl>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-h"><span class="t">ITP و FM — إيه الفرق؟</span><span class="chev">▾</span></div>
+  <div class="card-b">
+    <p>الاتنين بيشيروا لنفس البند، بس وظيفتهم مختلفة:</p>
+    <ul>
+      <li><span class="tag">ITP</span> هو <b>الخطة</b>: إيه اللي هيتفحص، إمتى، مين، وحسب أي مواصفة.</li>
+      <li><span class="tag">FM</span> هو <b>الفورم</b>: السجل اللي بيتعبّى وقت الفحص فعليًا وبيتوقّع.</li>
+    </ul>
+    <p>عشان كده الأتنين بيتحفظوا مع بعض: الخطة والفورم بتاعها في نفس المكان.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-h"><span class="t">إزاي تراجع WIR على الـ ITP</span><span class="chev">▾</span></div>
+  <div class="card-b">
+    <p>أربع خطوات بالترتيب:</p>
+    <ul>
+      <li><b>١. البند موجود في الخطة؟</b> لو النشاط اللي في الطلب مش موجود في الـ ITP، ده سؤال للمهندس قبل أي حاجة.</li>
+      <li><b>٢. هو في أنهي مرحلة؟</b> وفيه Hold Point قبل المرحلة دي ولا لأ.</li>
+      <li><b>٣. مين لازم يحضر؟</b> QC بس، ولا الاستشاري أو المالك كمان.</li>
+      <li><b>٤. إيه الاختبارات والسجلات المطلوبة قبله؟</b> والنتيجة تتكتب في السجل مش في الشات.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-h"><span class="t">اختصارات بتقابلك</span><span class="chev">▾</span></div>
+  <div class="card-b">
+    <dl>
+      <dt><span class="tag">ITP</span></dt><dd>Inspection and Test Plan — خطة الفحص والاختبار.</dd>
+      <dt><span class="tag">WIR</span></dt><dd>Work Inspection Request — طلب فحص لمرحلة خلصت.</dd>
+      <dt><span class="tag">MIR</span></dt><dd>Material Inspection Request — طلب فحص مواد وصلت الموقع.</dd>
+      <dt><span class="tag">NCR</span></dt><dd>Non-Conformance Report — تقرير عدم مطابقة لما يكون فيه شغل مخالف للمواصفة.</dd>
+      <dt><span class="tag">FM</span></dt><dd>Form — سجل الفحص اللي بيتعبّى ويتوقّع.</dd>
+      <dt><span class="tag">H.A</span></dt><dd>Hazardous Area — منطقة خطرة، ليها متطلبات خاصة في الكهرباء والمعدات.</dd>
+    </dl>
+  </div>
+</div>
+
 <footer class="f">
   <div class="l"></div>
-  <div>نسخة ٢ — مبني من فهارس الأقسام الأربعة اللي صوّرها (٣٠ ديسمبر ٢٠٢٦).</div>
-  <div>الـ Description الكامل وبنود الـ Clauses جوه صفحات الـ ITP نفسها، لسه مستنيين صورها.</div>
+  <div>دليل عام — مفيش فيه أي بيانات مشروع أو أرقام مستندات.</div>
+  <div>للاستخدام الشخصي كمرجع سريع.</div>
 </footer>
 </div>
 <script>
-/* =========================================================
-   البيانات: كلها مأخوذة من صور فهرس الـ ITP اللي صوّرها أحمد.
-   مفيش أي بند أو ترجمة مخترعة — اللي مش موجود في الورق مكتوب
-   إنه ناقص، ومستنيين صور صفحات الـ ITP.
-   ========================================================= */
-const SECTIONS = [
-{
-  id:'arch', code:'ARCH', name:'الأعمال المعمارية', cls:'arch',
-  itps:[
-    { num:'ITP-1234-201-01', title:'MASONRY', ar:'أعمال المباني (البلوك)',
-      clauses:'', note:'الكود اللي تحت العنوان في الورقة التانية مقطوع في الصورة؛ الورقة الأولى كتباه ITP-1234-201-01.',
-      items:[
-        {en:'Inspection For SURFACE PREPARATION (POST POUR)', code:'ITP-1234-201-01-2.1', ar:'فحص تحضير السطح بعد الصب قبل بدء المباني — تنضيف السطح وتسويته وترطيبه.'},
-        {en:'Inspection For First Course of Block Works', code:'ITP-1234-201-01-2.2', ar:'فحص الدورة الأولى من البلوك — أول مدماك، الوزنية والأفقية والمنسوب.'},
-        {en:'Inspection For Full Height of Block Works', code:'ITP-1234-201-01-2.4', ar:'فحص المباني بالارتفاع الكامل — الرأسية والسماكة والتقوية عند الفتحات.'}
-      ]},
-    { num:'ITP-1234-201-02', title:'ARCH PORTLAND CEMENT PLASTERING', ar:'محارة الأسمنت البورتلاندي',
-      clauses:'', note:'',
-      items:[
-        {en:'INSPECTION RECORD FOR PLASTER SURFACE PREPARATION (DOTS-AND-SPATTER-DASH)', code:'ITP-1234-201-02-2.1', ar:'سجل فحص تحضير السطح للمحارة: النقط (Dots) والطرطشة (Spatter-dash) — ضبط السماكة قبل المحارة.'},
-        {en:'INSPECTION RECORD FOR PLASTER SURFACE PREPARATION (ACCESSORIES) AS PER ATTACHED', code:'ITP-1234-201-02-2.1', ar:'فحص ملحقات المحارة (زوايا وشبك وأوتار) حسب المرفق.'},
-        {en:'INSPECTION FOR FINAL PLASTER FOR WALLS AS PER ATTACHED', code:'ITP-1234-201-02-3.2', ar:'فحص المحارة النهائية للحوائط حسب المرفق — الاستواء والنعومة والتشققات.'}
-      ]},
-    { num:'', title:'ARCH WATERPROOFING DESCRIPTION', ar:'عزل المناطق الرطبة',
-      clauses:'', note:'الصفحة دي مش مكتوب عليها رقم ITP ولا أرقام Clauses — مساحة فاضية تحت كل بند في الورقة.',
-      items:[
-        {en:'INSPECTION OF WATERPROOFING - SURFACE PREPARATION FOR WET AREAS (AS PER ATTACHED)', code:'', ar:'فحص تحضير السطح قبل العزل في المناطق الرطبة (حمامات ومطابخ) حسب المرفق.'},
-        {en:'INSPECTION RECORD OF WATERPROOFING FOR WET AREAS (AS PER ATTACHED)', code:'', ar:'سجل فحص تنفيذ العزل في المناطق الرطبة — عدد الوجوه والسماكة.'},
-        {en:'INSPECTION RECORD FOR WATER TEST OF WATERPROOFING FOR WET AREAS (AS PER ATTACHED)', code:'', ar:'سجل اختبار المية للعزل — الغمر ٢٤ ساعة وملاحظة أي تسريب.'}
-      ]},
-    { num:'ITP-1234-201-09B', alt:'FM-1234-201-09B', title:'ARCH PAINTING DESCRIPTION', ar:'الدهانات الداخلية',
-      clauses:'', note:'',
-      items:[
-        {en:'INSPECTION Application for Cement paste and of primer coat', code:'ITP-1234-201-09B-3.1', ar:'فحص اللبخة الأسمنتية (Cement paste) ووجه البرايمر.'},
-        {en:'INSPECTION Application for 2nd putty coats', code:'ITP-1234-201-09B-3.3', ar:'فحص وجهين المعجون (Putty) — الصنفرة والاستواء.'},
-        {en:'INSPECTION Application of 1st coat of topcoat', code:'ITP-1234-201-09B-4.2', ar:'فحص الوجه الأول من الدهان النهائي.'},
-        {en:'INSPECTION Application of 2nd Coat of topcoat', code:'ITP-1234-201-09B-4.3', ar:'فحص الوجه التاني من الدهان النهائي.'}
-      ]},
-    { num:'ITP-1234-202-13A', alt:'FM-1234-202-13A', title:'ARCH EXTERNAL PAINTING DESCRIPTION', ar:'دهانات الواجهات',
-      clauses:'', note:'',
-      items:[
-        {en:'INSPECTION Application of primer coat', code:'ITP-1234-202-13A-3.0', ar:'فحص وجه البرايمر للواجهات.'},
-        {en:'INSPECTION Application of One layer topcoats', code:'ITP-1234-202-13A-4.0', ar:'فحص طبقة الدهان النهائي للواجهة (وجه واحد).'}
-      ]},
-    { num:'ITP-1234-201-10B', alt:'FM-1234-201-10B', title:'ARCH GYPSUMBOARD DESCRIPTION', ar:'الجبس بورد والأسقف المعلّقة',
-      clauses:'', note:'الورقة مكتوب فيها 10L وانت صحّحتها بالقلم لـ 10B — أخدنا بالكود المصحّح.',
-      items:[
-        {en:'void closure for suspension ceiling (DRY AREA) (WET AREA)', code:'ITP-1234-201-10L (مصحّح بخط اليد: 10B)', ar:'إغلاق فراغات السقف المعلّق في المنطقة الجافة والمنطقة الرطبة — منع مرور الدخان والحريق جوه السقف.'},
-        {en:'Installation of ceiling suspension system', code:'ITP-1234-201-10B-3.1', ar:'تركيب نظام تعليق السقف — الصاجات والمسامير وضبط المنسوب.'},
-        {en:'Installation of Boards and the finish of joints', code:'ITP-1234-201-10B-4.1', ar:'تركيب ألواح الجبس وتشطيب اللحامات — الشريط والمعجون.'}
-      ]}
-  ]
-},
-{
-  id:'civil', code:'CIVIL', name:'الأعمال المدنية', cls:'civil',
-  itps:[
-    { num:'FM-1234-102', title:'SURVEY', ar:'الأعمال المساحية (توقيع المحاور والمناسيب)',
-      clauses:'', note:'القسم المدني كله مكتوب بكود FM (الفورم) مش ITP — على الورق مفيش أرقام Clauses.',
-      items:[
-        {en:'Survey Grid Lines and Leveling for Raft/Foundation', code:'', ar:'توقيع محاور الشبكة والمناسيب للبشة/القواعد.'},
-        {en:'Survey Grid Lines and Leveling for Columns and Walls', code:'', ar:'توقيع المحاور والمناسيب للأعمدة والحوائط.'},
-        {en:'Survey Grid Lines and Leveling for Slab', code:'', ar:'توقيع المحاور والمناسيب للبلاطة.'}
-      ]},
-    { num:'FM-1234-102', title:'STEEL REINFORCEMENT', ar:'حديد التسليح',
-      clauses:'', note:'',
-      items:[
-        {en:'Inspection Of Steel Reinforcement for Raft/Foundation', code:'', ar:'فحص حديد تسليح البشة/القواعد — القطر والعدد والمسافات والغطاء.'},
-        {en:'Inspection Of Steel Reinforcement for Columns', code:'', ar:'فحص حديد تسليح الأعمدة.'},
-        {en:'Inspection Of Steel Reinforcement for Core & Walls', code:'', ar:'فحص حديد تسليح النواة والحوائط.'},
-        {en:'Inspection Of Steel Reinforcement for Slab', code:'', ar:'فحص حديد تسليح البلاطة.'},
-        {en:'Inspection Of Steel Reinforcement for Retaining Wall', code:'', ar:'فحص حديد تسليح حائط السند.'},
-        {en:'Inspection Of Steel Reinforcement for Precast Stair', code:'', ar:'فحص حديد تسليح السلم سابق الصب.'},
-        {en:'Inspection Of Steel Reinforcement for Corbel', code:'', ar:'فحص حديد تسليح الكوربل (الحمالة).'}
-      ]},
-    { num:'FM-1234-102', title:'FORMWORK', ar:'الشدة الخشبية',
-      clauses:'', note:'',
-      items:[
-        {en:'Inspection Formwork for Raft/Foundation', code:'', ar:'فحص شدة البشة/القواعد — الأبعاد والمناسيب والإحكام.'},
-        {en:'Inspection Formwork for Columns', code:'', ar:'فحص شدة الأعمدة.'},
-        {en:'Inspection Formwork for Core & Walls', code:'', ar:'فحص شدة النواة والحوائط.'},
-        {en:'Inspection Formwork & Concrete Dimension for Slab', code:'', ar:'فحص الشدة وأبعاد الخرسانة للبلاطة — السماكة والمنسوب.'},
-        {en:'Inspection Formwork & Concrete Dimension For Retaining Wall', code:'', ar:'فحص الشدة وأبعاد الخرسانة لحائط السند.'},
-        {en:'Inspection Formwork for Precast Stair', code:'', ar:'فحص شدة السلم سابق الصب.'},
-        {en:'Inspection Formwork for Corbel', code:'', ar:'فحص شدة الكوربل (الحمالة).'}
-      ]},
-    { num:'FM-1234-102', title:'POST POUR', ar:'بعد الصب',
-      clauses:'', note:'',
-      items:[
-        {en:'INSPECTION OF CONCRETE POST POUR', code:'', ar:'فحص الخرسانة بعد الصب — المعالجة وسطح الخرسانة والعيوب (تعشيش/فصل).'}
-      ]},
-    { num:'FM-1234-103', title:'POST TENSION', ar:'الشد بعد الصب (Post Tension)',
-      clauses:'', note:'',
-      items:[
-        {en:'Pre-Pour inspection and tendon installation', code:'', ar:'فحص قبل الصب وتركيب التياندون (كابلات الشد) — المسار والغطاء.'},
-        {en:'Post Tension Elongation', code:'', ar:'قياس استطالة التياندون بعد الشد ومطابقتها بالتصميم.'}
-      ]},
-    { num:'FM-1234-102', title:'WATERPROOFING', ar:'العزل',
-      clauses:'', note:'',
-      items:[
-        {en:'Inspection Of Waterproofing - Surface Preparation', code:'', ar:'فحص تحضير السطح قبل العزل.'},
-        {en:'Inspection Of Waterproofing - Primer Coat', code:'', ar:'فحص وجه البرايمر.'},
-        {en:'Inspection Of Waterproofing - Final', code:'', ar:'فحص العزل النهائي.'}
-      ]}
-  ]
-},
-{
-  id:'elec', code:'ELEC', name:'الأعمال الكهربائية', cls:'elec',
-  itps:[
-    { num:'ITP-1234-402-01', title:'Inspection First fix', ar:'التمديد الأول (First fix)',
-      clauses:'ITP-1234-402-01-06', note:'ده اللي جوه الحيطة والسقف قبل التغطية: مواسير وعلب وأسلاك.',
-      items:[
-        {en:'Inspection of electrical first fix work of Small Power', code:'', ar:'فحص التمديد الأول لدوائر الأحمال الصغيرة (Small Power) — البرايز والدوائر العادية.'},
-        {en:'Inspection of electrical first fix work of Lighting And Lighting H.A', code:'', ar:'فحص التمديد الأول للإضاءة، والإضاءة في المنطقة الخطرة (H.A).'},
-        {en:'Inspection of electrical first fix work of Equipment power', code:'', ar:'فحص التمديد الأول لتغذية المعدات (Equipment power).'},
-        {en:'Inspection of electrical first fix work of power H.A', code:'', ar:'فحص التمديد الأول لتغذية المنطقة الخطرة (Power H.A).'},
-        {en:'Inspection of electrical first fix work of Low current', code:'', ar:'فحص التمديد الأول للتيار الخفيف (Low current) — بيانات وتليفونات وإنترنت.'},
-        {en:'Inspection of electrical first fix work of Low current H.A', code:'', ar:'فحص التمديد الأول للتيار الخفيف في المنطقة الخطرة (Low current H.A).'},
-        {en:'Inspection of electrical first fix work of Fire alarm for stair', code:'', ar:'فحص التمديد الأول لإنذار الحريق في السلم.'},
-        {en:'Inspection of electrical first fix work of lighting for stair', code:'', ar:'فحص التمديد الأول لإضاءة السلم.'},
-        {en:'Inspection of electrical first fix work of power H.A (EX. fan only)', code:'', ar:'فحص التمديد الأول لتغذية المنطقة الخطرة — مروحة مقاومة للانفجار فقط (EX. fan only).'},
-        {en:'Inspection of electrical first fix work of power H.A (Curtain only)', code:'', ar:'فحص التمديد الأول لتغذية المنطقة الخطرة — الستارة فقط (Curtain only).'}
-      ]},
-    { num:'ITP-1234-404A-01', title:'Inspection Second fix', ar:'التركيب التاني (Second fix)',
-      clauses:'ITP-1234-404A-01-07', note:'بعد التشطيب: توصيل الأجهزة واللمبات.',
-      items:[
-        {en:'Inspection of electrical Second fix work of Small Power', code:'', ar:'فحص التركيب التاني للأحمال الصغيرة (Small Power).'},
-        {en:'Inspection of electrical Second fix work of Lighting And Lighting H.A', code:'', ar:'فحص التركيب التاني للإضاءة، والإضاءة في المنطقة الخطرة (H.A).'},
-        {en:'Inspection of electrical Second fix work of Equipment power', code:'', ar:'فحص التركيب التاني لتغذية المعدات.'},
-        {en:'Inspection of electrical Second fix work of power H.A', code:'', ar:'فحص التركيب التاني لتغذية المنطقة الخطرة.'},
-        {en:'Inspection of electrical Second fix work of Low current', code:'', ar:'فحص التركيب التاني للتيار الخفيف.'},
-        {en:'Inspection of electrical Second fix work of Low current H.A', code:'', ar:'فحص التركيب التاني للتيار الخفيف في المنطقة الخطرة.'},
-        {en:'Inspection of electrical Second fix work of Fire alarm for stairs', code:'', ar:'فحص التركيب التاني لإنذار الحريق في السلالم.'},
-        {en:'Inspection of electrical Second fix work of Lighting for stairs', code:'', ar:'فحص التركيب التاني لإضاءة السلالم.'},
-        {en:'Inspection of electrical Second fix work of power H.A (EX. fan only)', code:'', ar:'فحص التركيب التاني لتغذية المنطقة الخطرة — مروحة مقاومة للانفجار فقط.'},
-        {en:'Inspection of electrical Second fix work of power H.A (Curtain only)', code:'', ar:'فحص التركيب التاني لتغذية المنطقة الخطرة — الستارة فقط.'}
-      ]},
-    { num:'ITP-1234-415', title:'Inspection Third fix (wiring devices)', ar:'التركيب الثالث — المفاتيح والبرايز والوشوش',
-      clauses:'ITP-1234-415-3.1', note:'',
-      items:[
-        {en:'Inspection of electrical Third fix work of Small Power', code:'', ar:'فحص التركيب الثالث للأحمال الصغيرة — البرايز والوشوش.'},
-        {en:'Inspection of electrical Third fix work of Lighting', code:'', ar:'فحص التركيب الثالث للإضاءة — المفاتيح واللمبات.'},
-        {en:'Inspection of electrical Third fix work of Equipment power', code:'', ar:'فحص التركيب الثالث لتغذية المعدات.'},
-        {en:'Inspection of electrical Third fix work of power H.A', code:'', ar:'فحص التركيب الثالث لتغذية المنطقة الخطرة.'},
-        {en:'Inspection of electrical Third fix work of Low current', code:'', ar:'فحص التركيب الثالث للتيار الخفيف.'},
-        {en:'Inspection of electrical Third fix work of Low current H.A', code:'', ar:'فحص التركيب الثالث للتيار الخفيف في المنطقة الخطرة.'}
-      ]},
-    { num:'ITP-1234-402', title:'Cable tray or cable trunk', ar:'مسارات الكابلات (Cable tray / trunk)',
-      clauses:'ITP-1234-402-3.1', note:'رقم ٤ ناقص في الورقة — عدّت من ٣ لـ ٥.',
-      items:[
-        {en:'INSPECTION OF ELECTRICAL FIRST FIX WORK OF CABLE TRUNK', code:'', ar:'فحص التمديد الأول لمسار الكابلات المغلق (Cable trunk).'},
-        {en:'INSPECTION OF ELECTRICAL FIRST FIX WORK OF CABLE Tray', code:'', ar:'فحص التمديد الأول لصينية الكابلات (Cable tray).'}
-      ]},
-    { num:'ITP-1234-410', title:'Panel Board', ar:'لوحة التوزيع (Panel Board)',
-      clauses:'ITP-1234-410-3.2', note:'',
-      items:[
-        {en:'INSPECTION OF ELECTRICAL THIRD FIX (FIXATION AND TERMINATION) FOR ELEC LV PANEL BOARD AND ELEC KWH', code:'', ar:'فحص التركيب الثالث للوحة التوزيع LV وعداد الكهرباء (KWH) — التثبيت والتوصيل.'},
-        {en:'INSPECTION OF ELECTRICAL THIRD FIX (TEST) FOR ELEC LV PANEL BOARD AND ELEC KWH', code:'', ar:'فحص التركيب الثالث للوحة والعداد — الاختبار.'}
-      ]},
-    { num:'ITP-1234-201-10B', title:'Void closure for suspension ceiling — Low current', ar:'إغلاق فراغات السقف المعلّق — التيار الخفيف',
-      clauses:'ITP-1234-410-4.1', note:'الورقة مكتوب فيها 10L وانت صحّحتها لـ 10B. وكمان الـ Clause مكتوب 410-4.1 وده بتاع Panel Board — غالبًا غلطة مطبعية؛ المكتوب بخط اليد: 1234-201-10B-2.1.',
-      items:[
-        {en:'void closure for suspension ceiling low current (ITP-1234-201-10L)', code:'1234-201-10B-2.1 (بخط اليد)', ar:'إغلاق فراغات السقف المعلّق لأعمال التيار الخفيف — منع انتشار الحريق والدخان جوه السقف.'}
-      ]},
-    { num:'ITP-1234-201-10B', title:'Void closure for suspension ceiling — Electrical', ar:'إغلاق فراغات السقف المعلّق — الكهرباء',
-      clauses:'ITP-1234-410-4.1', note:'نفس ملاحظة اللي فوق: 10L مصحّحة لـ 10B، والـ Clause 410-4.1 مش بتاع void closure.',
-      items:[
-        {en:'void closure for suspension ceiling Electrical current (ITP-1234-201-10L)', code:'1234-201-10B-2.1 (بخط اليد)', ar:'إغلاق فراغات السقف المعلّق لأعمال الكهرباء — منع انتشار الحريق والدخان جوه السقف.'}
-      ]}
-  ]
-},
-{
-  id:'mech', code:'MECH', name:'الأنظمة الميكانيكية', cls:'mech',
-  note:'فهرس الميكانيكا وصل كامل — ٥ أنظمة، عناوين بس من غير بنود. كل خطة هتاخد بنودها وترجمتها أول ما تبعت صورة صفحتها.',
-  itps:[
-    { num:'ITP-1234-322', title:'INSPECTION AND TEST PLAN FOR FIRE FIGHTING SYSTEM', ar:'مكافحة الحريق', clauses:'', note:'', items:[] },
-    { num:'ITP-1234-310', title:'INSPECTION AND TEST PLAN FOR CHILLED WATER PIPE SYSTEM', ar:'مياه التبريد (Chilled Water)', clauses:'', note:'', items:[] },
-    { num:'ITP-1234-301A', title:'INSPECTION AND TEST PLAN FOR DRAINAGE & VENT SYSTEM', ar:'الصرف والتهوية', clauses:'', note:'', items:[] },
-    { num:'ITP-1234-309', title:'INSPECTION AND TEST PLAN FOR HVAC SYSTEM AND EQUIPMENT', ar:'التكييف ومعداته (HVAC)', clauses:'', note:'', items:[] },
-    { num:'ITP-1234-300B', title:'INSPECTION AND TEST PLAN FOR WATER SUPPLY SYSTEM AND VALVES', ar:'مياه التغذية والمحابس', clauses:'', note:'', items:[] }
-  ]
-}
-];
-</script>
-<script>
-const TABS = [{id:'guide',code:'دليل',name:'دليل سريع',cls:'accent'}].concat(SECTIONS.map(s=>({id:s.id,code:s.code,name:s.name,cls:s.cls})));
-const state = {tab:'arch', q:''};
-
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
-
-function itpCount(s){return s.itps.length;}
-function itemCount(s){return s.itps.reduce((n,i)=>n+i.items.length,0);}
-
-function tabsHTML(){
-  return TABS.map(t=>{
-    const sec = SECTIONS.find(s=>s.id===t.id);
-    const n = sec ? itemCount(sec) : '';
-    return '<button class="tab" role="tab" data-tab="'+t.id+'" aria-selected="'+(state.tab===t.id)+'">'+esc(t.code)+
-      (n!==''?' <span class="n">'+n+' بند</span>':'')+'</button>';
-  }).join('');
-}
-
-function guideHTML(){
-  return `
-  <div class="guide open" id="guideCard">
-    <div class="guide-h" data-toggle-guide>
-      <span>دليل سريع — إيه معنى المراحل والاختصارات</span>
-      <span class="chev" style="margin-inline-start:auto">▾</span>
-    </div>
-    <div class="guide-b">
-      <dl>
-        <dt>First fix — التمديد الأول</dt>
-        <dd>المواسير والعلب والأسلاك جوه الحيطة والسقف قبل التغطية. بعد ما تتغطى مش هتشوفها تاني، فالتفتيش فيها بيبقى Hold Point في الغالب.</dd>
-        <dt>Second fix — التركيب التاني</dt>
-        <dd>بعد التشطيب: توصيل الأجهزة واللمبات والكوابل النهائية.</dd>
-        <dt>Third fix (wiring devices) — التركيب الثالث</dt>
-        <dd>المفاتيح والبرايز والوشوش — آخر مرحلة.</dd>
-        <dt>Cable tray / trunk — مسارات الكابلات</dt>
-        <dd>الصواني والمسارات المعدنية اللي الكابلات بتمشي جواها.</dd>
-        <dt>Void closure — إغلاق الفراغات</dt>
-        <dd>إغلاق الفراغ بين السقف المعلّق والسقف الخرساني. ده اللي بيمنع انتشار الحريق والدخان جوه السقف.</dd>
-        <dt>H.A</dt>
-        <dd>غالبًا Hazardous Area — منطقة خطرة. عايز تأكيدك على المعنى عندكم عشان اللوج يبقى صح.</dd>
-        <dt>ITP و FM</dt>
-        <dd>نفس الرقم بيتكرر مرة بكود ITP ومرة بكود FM. غالبًا الـ ITP هو الخطة، والـ FM هو الفورم اللي بيتعبّى وقت الفحص — عشان كده بيحفظوا في نفس الفولدر.</dd>
-      </dl>
-    </div>
-  </div>`;
-}
-
-function itpHTML(itp, openFirst, expandItems){
-  const dotColor = 'var(--'+ (SECTIONS.find(s=>s.itps.indexOf(itp)>-1)||{cls:'accent'}).cls +')';
-  const codes = [];
-  if(itp.num) codes.push('<span class="code">'+esc(itp.num)+'</span>');
-  if(itp.alt) codes.push('<span class="code fm">'+esc(itp.alt)+'</span>');
-  if(itp.clauses) codes.push('<span class="code cl">Clauses: '+esc(itp.clauses)+'</span>');
-  const body = itp.items.length
-    ? itp.items.map((it,i)=>`
-        <div class="item${expandItems?' on':''}" data-item>
-          <button class="item-btn" type="button">
-            <span class="en">${esc(it.en)}</span>
-            <span class="plus">${expandItems?'−':'+'}</span>
-          </button>
-          <div class="tr">
-            <div class="ar">${esc(it.ar)}</div>
-            ${it.code?'<div class="c">'+esc(it.code)+'</div>':''}
-          </div>
-        </div>`).join('')
-    : `<div class="pending">لسه — محتاج صورة صفحة الـ ITP دي عشان أكتب بنودها وترجمتها.</div>`;
-  const note = itp.note ? `<div class="note"><span class="k">!</span><span>${esc(itp.note)}</span></div>` : '';
-  return `
-  <section class="itp ${openFirst?'open':''}" data-itp>
-    <div class="itp-h" data-toggle-itp>
-      <span class="dot" style="background:${dotColor}"></span>
-      <div class="ttl">
-        <div class="en">${esc(itp.title)}</div>
-        <div class="ar">${esc(itp.ar)}${itp.items.length?' · '+itp.items.length+' بند':''}</div>
-        <div class="codes">${codes.join('')}</div>
-      </div>
-      <span class="chev">▾</span>
-    </div>
-    ${note}
-    <div class="itp-b">${body}</div>
-  </section>`;
-}
-
-function sectionHTML(sec){
-  const snote = sec.note ? `<div class="note" style="margin:0 0 12px"><span class="k">i</span><span>${esc(sec.note)}</span></div>` : '';
-  return `
-    <div class="shead"><h2>${esc(sec.code)} — ${esc(sec.name)}</h2><span class="meta">${itpCount(sec)} خطة · ${itemCount(sec)} بند</span></div>
-    ${snote}
-    ${sec.itps.map((itp,i)=>itpHTML(itp, i===0)).join('')}`;
-}
-
-function searchHTML(q){
-  const needle = q.trim().toLowerCase();
-  let out = '', total = 0;
-  SECTIONS.forEach(sec=>{
-    const hits = sec.itps.map(itp=>{
-      const itpMatch = (itp.title+' '+itp.ar+' '+itp.num+' '+(itp.alt||'')+' '+(itp.clauses||'')).toLowerCase().includes(needle);
-      const items = itp.items.filter(it=>itpMatch || (it.en+' '+it.ar+' '+it.code).toLowerCase().includes(needle));
-      return items.length ? Object.assign({}, itp, {items:items}) : null;
-    }).filter(Boolean);
-    if(!hits.length) return;
-    const n = hits.reduce((a,h)=>a+h.items.length,0);
-    total += n;
-    out += `<div class="shead"><h2>${esc(sec.code)} — ${esc(sec.name)}</h2><span class="meta">${n} نتيجة</span></div>` +
-           hits.map(itp=>itpHTML(itp,true,true)).join('');
-  });
-  return total ? out : `<div class="empty">مفيش نتيجة لـ «${esc(q)}».<br>جرّب رقم ITP أو كلمة إنجليزي زي: panel، slab، plaster.</div>`;
-}
-
-function render(){
-  document.getElementById('tabs').innerHTML = tabsHTML();
-  const view = document.getElementById('view');
-  if(state.q.trim()){
-    view.innerHTML = searchHTML(state.q);
-  } else if(state.tab==='guide'){
-    view.innerHTML = guideHTML();
-  } else {
-    const sec = SECTIONS.find(s=>s.id===state.tab);
-    view.innerHTML = sectionHTML(sec);
-  }
-  try{localStorage.setItem('qc-itp-tab', state.tab);}catch(e){}
-}
-
-document.getElementById('tabs').addEventListener('click', e=>{
-  const b = e.target.closest('.tab'); if(!b) return;
-  state.tab = b.dataset.tab; state.q=''; document.getElementById('q').value='';
-  render();
-  window.scrollTo({top:0, behavior:'smooth'});
-});
-
-document.getElementById('view').addEventListener('click', e=>{
-  const itemBtn = e.target.closest('.item-btn');
-  if(itemBtn){
-    const item = itemBtn.closest('.item');
-    item.classList.toggle('on');
-    itemBtn.querySelector('.plus').textContent = item.classList.contains('on') ? '−' : '+';
-    return;
-  }
-  if(e.target.closest('[data-toggle-guide]')){
-    document.getElementById('guideCard').classList.toggle('open');
-    return;
-  }
-  const head = e.target.closest('[data-toggle-itp]');
-  if(head){ head.closest('.itp').classList.toggle('open'); }
-});
-
-let t=null;
-document.getElementById('q').addEventListener('input', e=>{
-  const v = e.target.value;
-  clearTimeout(t);
-  t = setTimeout(()=>{ state.q = v; render(); }, 120);
-});
-
-try{ const saved = localStorage.getItem('qc-itp-tab'); if(saved && TABS.some(x=>x.id===saved)) state.tab = saved; }catch(e){}
-render();
-
-if('serviceWorker' in navigator){
-  window.addEventListener('load', ()=>{ navigator.serviceWorker.register('./sw.js').catch(()=>{}); });
-}
+document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h.closest('.card').classList.toggle('open')));
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
 </script>
 </body>
 </html>
