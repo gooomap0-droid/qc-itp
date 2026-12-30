@@ -49,10 +49,15 @@ h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.2px}
 body.vip #page{display:none!important}
 #vipView{position:fixed;inset:0;z-index:60;background:#fff}
 #vipView iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#fff}
-#vipBar{position:fixed;bottom:calc(10px + env(safe-area-inset-bottom));inset-inline-start:10px;display:flex;gap:6px;z-index:70;opacity:.72}
-#vipBar>*{font-family:inherit;font-size:11px;line-height:1;padding:7px 10px;border-radius:999px;border:1px solid var(--accent-line);background:rgba(255,255,255,.95);color:var(--accent-deep);font-weight:700;cursor:pointer;box-shadow:0 1px 6px rgba(16,24,32,.14)}
-#vipBar label{position:relative;overflow:hidden;display:inline-block}
-#vipBar input[type=file]{position:absolute;inset-inline-start:0;bottom:0;width:1px;height:1px;opacity:.01;border:0;padding:0}
+header.top{position:relative}
+.gear{position:absolute;top:10px;inset-inline-start:10px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(16,24,32,.1);padding:0}
+.gear svg{width:18px;height:18px;stroke:var(--accent-deep);fill:none;stroke-width:1.8;stroke-linecap:round}
+.sheet-bg{position:fixed;inset:0;background:rgba(15,23,42,.3);z-index:80;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:440px;border-radius:16px 16px 0 0;padding:12px 12px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(16,24,32,.2)}
+.sheet h3{margin:2px 4px 10px;font-size:12.5px;color:var(--muted);font-weight:700}
+.sheet button,.sheet label{display:block;width:100%;text-align:right;font-family:inherit;font-size:14px;font-weight:700;padding:12px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);margin-bottom:8px;cursor:pointer;box-sizing:border-box}
+.sheet .primary{background:var(--accent-deep);border-color:var(--accent-deep);color:#fff}
+.sheet .danger{color:#9b1c1c}
 .btn{display:inline-flex;align-items:center;gap:7px;background:var(--accent-deep);color:#fff;border:0;border-radius:10px;padding:10px 15px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
 .btn.ghost{background:#fff;color:var(--ink2);border:1px solid var(--line)}
 .btn input[type=file]{position:absolute;inset-inline-start:0;bottom:0;width:1px;height:1px;opacity:.01;border:0;padding:0}
@@ -75,7 +80,14 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
     </div>
     <span class="arts">Made By ARTS</span>
   </div>
+  <button class="gear" id="pGear" type="button" aria-label="إعدادات"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button>
 </header>
+
+<div class="sheet-bg" id="pSheet" hidden><div class="sheet">
+  <h3>إعدادات النسخة</h3>
+  <label class="primary" for="privFile">افتح نسختك الخاصة</label>
+  <button id="pSheetClose" type="button">إغلاق</button>
+</div></div>
 
 <div class="lead">
   <b>دليل عام مش خاص بمشروع.</b> مفيش فيه أسماء مشاريع ولا أرقام مستندات ولا نصوص بنود. أي خطة أو فورم بيخص مشروع لازم يتخزن ويتنقل من مكانه الرسمي، مش على صفحة عامة.
@@ -207,11 +219,6 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
 </div>
 <div id="vipView" hidden>
   <iframe id="vipFrame" title="نسختك VIP" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
-  <div id="vipBar">
-    <label id="vipPick" for="vipFile">تغيير<input id="vipFile" type="file" accept=".json,.html,.htm,application/json,text/html"></label>
-    <button id="vipBack" type="button">رجوع</button>
-    <button id="vipRemove" type="button">مسح</button>
-  </div>
 </div>
 
 
@@ -338,14 +345,33 @@ document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h
     var inp=el(id);
     if(inp) inp.addEventListener('change', function(){ var f=this.files&&this.files[0]; this.value=''; if(f) takeFile(f); });
   }
-  bindInput('privFile'); bindInput('vipFile');
+  bindInput('privFile');
 
   openBtn.addEventListener('click', function(){ if(stored){ viewing=true; render(); } });
-  el('vipBack').addEventListener('click', function(){ viewing=false; render(); window.scrollTo(0,0); });
+
+  var pSheet=el('pSheet');
+  el('pGear').addEventListener('click', function(e){ e.stopPropagation(); pSheet.hidden=false; });
+  pSheet.addEventListener('click', function(e){ if(e.target===pSheet) pSheet.hidden=true; });
+  el('pSheetClose').addEventListener('click', function(){ pSheet.hidden=true; });
+  el('privFile').addEventListener('change', function(){ pSheet.hidden=true; });
+
+  // actions coming from the gear inside the VIP app
+  window.addEventListener('message', function(e){
+    if(!vipFrame.contentWindow || e.source!==vipFrame.contentWindow) return;
+    var d=e.data||{};
+    if(d.qc==='back'){ viewing=false; render(); window.scrollTo(0,0); }
+    else if(d.qc==='remove'){ doRemove(); }
+    else if(d.qc==='data'){
+      var data=parseData(String(d.text||''), String(d.name||''));
+      if(!data) return;
+      var rec={data:data, name:String(d.name||'data'), savedAt:Date.now()};
+      dbPut(rec).then(function(){ stored=rec; viewing=true; render(); },
+                      function(){ stored=rec; viewing=true; render(); });
+    }
+  });
   function doRemove(){ dbDel().then(function(){ stored=null; viewing=false; render(); },
                                    function(){ stored=null; viewing=false; render(); }); }
   removeBtn.addEventListener('click', doRemove);
-  el('vipRemove').addEventListener('click', doRemove);
 
   dbGet().then(function(rec){
     if(rec && rec.data){ stored=rec; viewing=true; render(); }
