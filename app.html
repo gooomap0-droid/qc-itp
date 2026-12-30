@@ -93,9 +93,10 @@ h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.2px}
 .pending{font-size:12.5px;color:var(--muted);padding:12px 14px;background:#fbfcfb}
 /* guide */
 .guide{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
-.guide-h{padding:13px 14px;display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:700;font-size:14px}
+.guide-h{padding:13px 14px;display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:700;font-size:14px;width:100%;box-sizing:border-box;background:none;border:0;font-family:inherit;color:inherit;text-align:start;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .guide-b{display:none;padding:0 14px 14px;border-top:1px solid var(--line2)}
 .guide.open .guide-b{display:block}
+.guide.open .guide-h .chev{transform:rotate(180deg)}
 .guide-b dl{margin:10px 0 0}
 .guide-b dt{font-weight:700;font-size:13px;margin-top:9px}
 .guide-b dd{margin:1px 0 0;font-size:13px;color:var(--ink2)}
@@ -153,7 +154,6 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
   <div class="l"></div>
   <div>نسخة ٢ — مبني من فهارس الأقسام الأربعة اللي صوّرها (٣٠ ديسمبر ٢٠٢٦).</div>
   <div>الـ Description الكامل وبنود الـ Clauses جوه صفحات الـ ITP نفسها، لسه مستنيين صورها.</div>
-  <div>نسخة VIP على جهازك — مش منشورة على أي موقع.</div>
 </footer>
 </div>
 <script>
@@ -189,10 +189,10 @@ function tabsHTML(){
 function guideHTML(){
   return `
   <div class="guide open" id="guideCard">
-    <div class="guide-h" data-toggle-guide>
+    <button type="button" class="guide-h" data-toggle-guide>
       <span>دليل سريع — إيه معنى المراحل والاختصارات</span>
       <span class="chev" style="margin-inline-start:auto">▾</span>
-    </div>
+    </button>
     <div class="guide-b">
       <dl>
         <dt>First fix — التمديد الأول</dt>
@@ -212,11 +212,11 @@ function guideHTML(){
       </dl>
     </div>
   </div>
-  <div class="guide" id="wirCard">
-    <div class="guide-h" data-toggle-guide>
+  <div class="guide open" id="wirCard">
+    <button type="button" class="guide-h" data-toggle-guide>
       <span>إزاي تقرا WIR</span>
       <span class="chev" style="margin-inline-start:auto">▾</span>
-    </div>
+    </button>
     <div class="guide-b">
       <p style="margin:10px 0 0;font-size:13px;color:var(--ink2)"><b>WIR</b> = Work Inspection Request — طلب فحص لمرحلة شغل خلصت. الفورم ستة أقسام من A لـ F، وكل قسم بيجاوب على سؤال. قسم فاضي أو توقيع ناقص = الفحص مش مكتمل.</p>
       <dl>
@@ -440,10 +440,8 @@ document.getElementById('view').addEventListener('click', e=>{
     itemBtn.querySelector('.plus').textContent = item.classList.contains('on') ? '−' : '+';
     return;
   }
-  if(e.target.closest('[data-toggle-guide]')){
-    document.getElementById('guideCard').classList.toggle('open');
-    return;
-  }
+  const gh = e.target.closest('[data-toggle-guide]');
+  if(gh){ const card = gh.closest('.guide'); if(card) card.classList.toggle('open'); return; }
   const head = e.target.closest('[data-toggle-itp]');
   if(head){ head.closest('.itp').classList.toggle('open'); }
 });
