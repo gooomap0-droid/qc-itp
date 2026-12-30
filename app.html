@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0284c7">
+<title>مرجع QC — ITP | ARTS</title>
+<style>
+:root{
+  --bg:#f6f7f6; --card:#ffffff; --line:#e4e7e5; --line2:#eef0ee;
+  --ink:#14181c; --ink2:#3d454c; --muted:#6b7480; --accent:#0284c7; --accent-deep:#0369a1; --accent-soft:#e0f2fe; --accent-line:#bae6fd;
+  --arch:#b45309; --arch-soft:#fdf3e3;
+  --civil:#4338ca; --civil-soft:#eef0fe;
+  --elec:#b91c1c; --elec-soft:#fdeaea;
+  --mech:#0f766e; --mech-soft:#e6f2f0;
+  --radius:14px; --shadow:0 1px 2px rgba(16,24,32,.05),0 6px 18px rgba(16,24,32,.05);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+  font-size:15px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  padding-bottom:40px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+/* header */
+header.top{padding:20px 0 10px}
+.brand{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+h1{font-size:20px;margin:0;font-weight:700;letter-spacing:-.2px}
+.sub{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.arts{font-size:10.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap;background:#fff}
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:20;background:linear-gradient(var(--bg) 78%,rgba(246,247,246,0));padding:8px 0 10px;margin-top:6px}
+.searchbox{position:relative}
+.searchbox input{
+  width:100%;padding:11px 38px 11px 14px;border:1px solid var(--line);border-radius:12px;
+  background:#fff;font-size:14.5px;font-family:inherit;color:var(--ink);outline:none;
+}
+.searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.searchbox .ico{position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:15px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-top:9px;padding-bottom:2px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink2);
+  padding:7px 13px;border-radius:999px;font-size:13px;font-family:inherit;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+}
+.tab .n{font-size:11px;color:var(--muted);font-weight:500}
+.tab[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tab[aria-selected="true"] .n{color:rgba(255,255,255,.65)}
+/* section head */
+.shead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:14px 2px 10px}
+.shead h2{font-size:15px;margin:0;font-weight:700}
+.shead .meta{font-size:12px;color:var(--muted)}
+/* itp card */
+.itp{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.itp-h{padding:13px 14px 11px;cursor:pointer;display:flex;gap:11px;align-items:flex-start}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:7px;flex:0 0 auto}
+.itp-h .ttl{flex:1;min-width:0}
+.itp-h .en{font-weight:700;font-size:14.5px;direction:ltr;text-align:right;line-height:1.35}
+.itp-h .ar{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.codes{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:11px;direction:ltr;
+  background:#f4f5f4;border:1px solid var(--line2);color:var(--ink2);border-radius:6px;padding:2px 6px;
+}
+.code.cl{background:var(--accent-soft);border-color:var(--accent-line);color:#075985}
+.code.fm{background:#fff;border-style:dashed}
+.chev{color:var(--muted);font-size:12px;margin-top:4px;transition:transform .18s;flex:0 0 auto}
+.itp.open .chev{transform:rotate(180deg)}
+.itp-b{display:none;border-top:1px solid var(--line2)}
+.itp.open .itp-b{display:block}
+/* items */
+.item{border-bottom:1px solid var(--line2)}
+.item:last-child{border-bottom:0}
+.item-btn{
+  width:100%;background:none;border:0;padding:11px 14px;text-align:right;font-family:inherit;font-size:13.5px;
+  color:var(--ink);cursor:pointer;display:flex;gap:9px;align-items:flex-start;justify-content:space-between;line-height:1.5;
+}
+.item-btn .en{flex:1;direction:ltr;text-align:right}
+.item-btn .plus{color:var(--muted);font-size:15px;line-height:1.2;flex:0 0 auto;width:14px;text-align:center}
+.item.on .item-btn .plus{color:var(--accent)}
+.tr{display:none;padding:0 14px 12px;background:#fbfcfb}
+.item.on .tr{display:block}
+.tr .ar{font-size:13.5px;color:var(--ink2);background:#fff;border:1px solid var(--line2);border-right:3px solid var(--accent);border-radius:8px;padding:9px 11px}
+.tr .c{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10.5px;color:var(--muted);direction:ltr;margin-top:6px}
+/* notes */
+.note{display:flex;gap:8px;font-size:12px;color:#7a5a12;background:#fdf7e7;border:1px solid #f3e3b8;border-radius:10px;padding:9px 11px;margin:0 14px 12px}
+.note .k{flex:0 0 auto}
+.pending{font-size:12.5px;color:var(--muted);padding:12px 14px;background:#fbfcfb}
+/* guide */
+.guide{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:12px;overflow:hidden}
+.guide-h{padding:13px 14px;display:flex;align-items:center;gap:9px;cursor:pointer;font-weight:700;font-size:14px}
+.guide-b{display:none;padding:0 14px 14px;border-top:1px solid var(--line2)}
+.guide.open .guide-b{display:block}
+.guide-b dl{margin:10px 0 0}
+.guide-b dt{font-weight:700;font-size:13px;margin-top:9px}
+.guide-b dd{margin:1px 0 0;font-size:13px;color:var(--ink2)}
+/* empty */
+.empty{text-align:center;color:var(--muted);font-size:13.5px;padding:26px 10px}
+footer.f{padding:22px 4px 10px;text-align:center;font-size:11.5px;color:var(--muted);line-height:1.8}
+footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
+@media (min-width:720px){
+  body{font-size:15.5px}
+  h1{font-size:23px}
+  .itp-h .en{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <div>
+      <h1>مرجع QC — خطط الفحص</h1>
+      <p class="sub">ITP ورقمه وبنوده · ٤ أقسام · دوس على أي بند يفتح ترجمته</p>
+    </div>
+    <span class="arts">Made By ARTS · نسخة VIP</span>
+  </div>
+</header>
+<div class="toolbar">
+  <div class="searchbox">
+    <input id="q" type="search" placeholder="دوّر في الأقسام الأربعة: رقم ITP أو كلمة… مثال: 309" autocomplete="off">
+    <span class="ico">⌕</span>
+  </div>
+  <div class="tabs" id="tabs" role="tablist"></div>
+</div>
+<main id="view"></main>
+<footer class="f">
+  <div class="l"></div>
+  <div>نسخة ٢ — مبني من فهارس الأقسام الأربعة اللي صوّرها (٣٠ ديسمبر ٢٠٢٦).</div>
+  <div>الـ Description الكامل وبنود الـ Clauses جوه صفحات الـ ITP نفسها، لسه مستنيين صورها.</div>
+  <div>نسخة VIP على جهازك — مش منشورة على أي موقع.</div>
+</footer>
+</div>
+<script>
+/* =========================================================
+   البيانات: كلها مأخوذة من صور فهرس الـ ITP اللي صوّرها أحمد.
+   مفيش أي بند أو ترجمة مخترعة — اللي مش موجود في الورق مكتوب
+   إنه ناقص، ومستنيين صور صفحات الـ ITP.
+   ========================================================= */
+const SECTIONS = __QCDATA__;
+</script>
+<script>
+const TABS = [{id:'guide',code:'دليل',name:'دليل سريع',cls:'accent'}].concat(SECTIONS.map(s=>({id:s.id,code:s.code,name:s.name,cls:s.cls})));
+const state = {tab:'arch', q:''};
+
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+function itpCount(s){return s.itps.length;}
+function itemCount(s){return s.itps.reduce((n,i)=>n+i.items.length,0);}
+
+function tabsHTML(){
+  return TABS.map(t=>{
+    const sec = SECTIONS.find(s=>s.id===t.id);
+    const n = sec ? itemCount(sec) : '';
+    const sel = state.q.trim() ? false : (state.tab===t.id);
+    return '<button class="tab" role="tab" data-tab="'+t.id+'" aria-selected="'+sel+'">'+esc(t.code)+
+      (n!==''?' <span class="n">'+n+' بند</span>':'')+'</button>';
+  }).join('');
+}
+
+function guideHTML(){
+  return `
+  <div class="guide open" id="guideCard">
+    <div class="guide-h" data-toggle-guide>
+      <span>دليل سريع — إيه معنى المراحل والاختصارات</span>
+      <span class="chev" style="margin-inline-start:auto">▾</span>
+    </div>
+    <div class="guide-b">
+      <dl>
+        <dt>First fix — التمديد الأول</dt>
+        <dd>المواسير والعلب والأسلاك جوه الحيطة والسقف قبل التغطية. بعد ما تتغطى مش هتشوفها تاني، فالتفتيش فيها بيبقى Hold Point في الغالب.</dd>
+        <dt>Second fix — التركيب التاني</dt>
+        <dd>بعد التشطيب: توصيل الأجهزة واللمبات والكوابل النهائية.</dd>
+        <dt>Third fix (wiring devices) — التركيب الثالث</dt>
+        <dd>المفاتيح والبرايز والوشوش — آخر مرحلة.</dd>
+        <dt>Cable tray / trunk — مسارات الكابلات</dt>
+        <dd>الصواني والمسارات المعدنية اللي الكابلات بتمشي جواها.</dd>
+        <dt>Void closure — إغلاق الفراغات</dt>
+        <dd>إغلاق الفراغ بين السقف المعلّق والسقف الخرساني. ده اللي بيمنع انتشار الحريق والدخان جوه السقف.</dd>
+        <dt>H.A</dt>
+        <dd>غالبًا Hazardous Area — منطقة خطرة. عايز تأكيدك على المعنى عندكم عشان اللوج يبقى صح.</dd>
+        <dt>ITP و FM</dt>
+        <dd>نفس الرقم بيتكرر مرة بكود ITP ومرة بكود FM. غالبًا الـ ITP هو الخطة، والـ FM هو الفورم اللي بيتعبّى وقت الفحص — عشان كده بيحفظوا في نفس الفولدر.</dd>
+      </dl>
+    </div>
+  </div>`;
+}
+
+function itpHTML(itp, openFirst, expandItems){
+  const dotColor = 'var(--'+ (SECTIONS.find(s=>s.itps.indexOf(itp)>-1)||{cls:'accent'}).cls +')';
+  const codes = [];
+  if(itp.num) codes.push('<span class="code">'+esc(itp.num)+'</span>');
+  if(itp.alt) codes.push('<span class="code fm">'+esc(itp.alt)+'</span>');
+  if(itp.clauses) codes.push('<span class="code cl">Clauses: '+esc(itp.clauses)+'</span>');
+  const body = itp.items.length
+    ? itp.items.map((it,i)=>`
+        <div class="item${expandItems?' on':''}" data-item>
+          <button class="item-btn" type="button">
+            <span class="en">${esc(it.en)}</span>
+            <span class="plus">${expandItems?'−':'+'}</span>
+          </button>
+          <div class="tr">
+            <div class="ar">${esc(it.ar)}</div>
+            ${it.code?'<div class="c">'+esc(it.code)+'</div>':''}
+          </div>
+        </div>`).join('')
+    : `<div class="pending">لسه — محتاج صورة صفحة الـ ITP دي عشان أكتب بنودها وترجمتها.</div>`;
+  const note = itp.note ? `<div class="note"><span class="k">!</span><span>${esc(itp.note)}</span></div>` : '';
+  return `
+  <section class="itp ${openFirst?'open':''}" data-itp>
+    <div class="itp-h" data-toggle-itp>
+      <span class="dot" style="background:${dotColor}"></span>
+      <div class="ttl">
+        <div class="en">${esc(itp.title)}</div>
+        <div class="ar">${esc(itp.ar)}${itp.items.length?' · '+itp.items.length+' بند':''}</div>
+        <div class="codes">${codes.join('')}</div>
+      </div>
+      <span class="chev">▾</span>
+    </div>
+    ${note}
+    <div class="itp-b">${body}</div>
+  </section>`;
+}
+
+function sectionHTML(sec){
+  const snote = sec.note ? `<div class="note" style="margin:0 0 12px"><span class="k">i</span><span>${esc(sec.note)}</span></div>` : '';
+  return `
+    <div class="shead"><h2>${esc(sec.code)} — ${esc(sec.name)}</h2><span class="meta">${itpCount(sec)} خطة · ${itemCount(sec)} بند</span></div>
+    ${snote}
+    ${sec.itps.map((itp,i)=>itpHTML(itp, i===0)).join('')}`;
+}
+
+const norm = s => String(s).toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g,'');
+function searchHTML(q){
+  const raw = q.trim().toLowerCase();
+  const flat = norm(q);
+  const hit = hay => {
+    const h = String(hay);
+    return h.toLowerCase().includes(raw) || (flat.length > 1 && norm(h).includes(flat));
+  };
+  let out = '', total = 0;
+  SECTIONS.forEach(sec=>{
+    const hits = sec.itps.map(itp=>{
+      const meta = itp.title + ' ' + itp.ar + ' ' + (itp.num||'') + ' ' + (itp.alt||'') + ' ' + (itp.clauses||'');
+      const cardMatch = hit(meta);
+      const items = itp.items.filter(it=>cardMatch || hit(it.en + ' ' + it.ar + ' ' + (it.code||'')));
+      if(!items.length && !cardMatch) return null;
+      return Object.assign({}, itp, {items: cardMatch ? itp.items : items});
+    }).filter(Boolean);
+    if(!hits.length) return;
+    const n = hits.reduce((a,h)=>a+h.items.length,0);
+    total += n || hits.length;
+    out += `<div class="shead"><h2>${esc(sec.code)} — ${esc(sec.name)}</h2><span class="meta">${n ? n + ' بند' : hits.length + ' خطة'}</span></div>` +
+           hits.map(itp=>itpHTML(itp,true,true)).join('');
+  });
+  return total ? out : `<div class="empty">مفيش نتيجة لـ «${esc(q)}».<br>جرّب رقم ITP كامل أو جزء منه (مثال: 309 أو 1234-309)، أو كلمة إنجليزي زي panel أو slab.</div>`;
+}
+
+function render(){
+  document.getElementById('tabs').innerHTML = tabsHTML();
+  const view = document.getElementById('view');
+  if(state.q.trim()){
+    view.innerHTML = searchHTML(state.q);
+  } else if(state.tab==='guide'){
+    view.innerHTML = guideHTML();
+  } else {
+    const sec = SECTIONS.find(s=>s.id===state.tab);
+    view.innerHTML = sectionHTML(sec);
+  }
+  try{localStorage.setItem('qc-itp-tab', state.tab);}catch(e){}
+}
+
+document.getElementById('tabs').addEventListener('click', e=>{
+  const b = e.target.closest('.tab'); if(!b) return;
+  state.tab = b.dataset.tab; state.q=''; document.getElementById('q').value='';
+  render();
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+document.getElementById('view').addEventListener('click', e=>{
+  const itemBtn = e.target.closest('.item-btn');
+  if(itemBtn){
+    const item = itemBtn.closest('.item');
+    item.classList.toggle('on');
+    itemBtn.querySelector('.plus').textContent = item.classList.contains('on') ? '−' : '+';
+    return;
+  }
+  if(e.target.closest('[data-toggle-guide]')){
+    document.getElementById('guideCard').classList.toggle('open');
+    return;
+  }
+  const head = e.target.closest('[data-toggle-itp]');
+  if(head){ head.closest('.itp').classList.toggle('open'); }
+});
+
+let t=null;
+document.getElementById('q').addEventListener('input', e=>{
+  const v = e.target.value;
+  clearTimeout(t);
+  t = setTimeout(()=>{ state.q = v; render(); }, 120);
+});
+
+try{ const saved = localStorage.getItem('qc-itp-tab'); if(saved && TABS.some(x=>x.id===saved)) state.tab = saved; }catch(e){}
+render();
+
+</script>
+</body>
+</html>
