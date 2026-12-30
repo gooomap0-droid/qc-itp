@@ -86,7 +86,7 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
   <p class="hint" id="privHint">لو معاك ملف نسختك الكاملة على الموبايل، اختاره من هنا وهيفتح على طول على الشاشة كلها. الملف بيتقرأ على جهازك بس — مش بيترفع ولا بيتخزن على أي سيرفر.</p>
   <div class="btnrow">
     <label class="btn" id="privPick" for="privFile"><span id="privPickText">افتح نسختك الخاصة</span>
-      <input id="privFile" type="file" accept=".html,.htm,text/html">
+      <input id="privFile" type="file" accept=".json,.html,.htm,application/json,text/html">
     </label>
     <button id="privOpen" class="btn ghost" type="button" hidden>افتح النسخة</button>
     <button id="privRemove" class="btn ghost" type="button" hidden>مسح النسخة</button>
@@ -208,11 +208,13 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
 <div id="vipView" hidden>
   <iframe id="vipFrame" title="نسختك VIP" sandbox="allow-scripts allow-same-origin allow-popups allow-forms"></iframe>
   <div id="vipBar">
-    <label id="vipPick" for="vipFile">تغيير<input id="vipFile" type="file" accept=".html,.htm,text/html"></label>
+    <label id="vipPick" for="vipFile">تغيير<input id="vipFile" type="file" accept=".json,.html,.htm,application/json,text/html"></label>
     <button id="vipBack" type="button">رجوع</button>
     <button id="vipRemove" type="button">مسح</button>
   </div>
 </div>
+
+
 
 <script>
 document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h.closest('.card').classList.toggle('open')));
@@ -223,14 +225,44 @@ document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h
   var pickText=el('privPickText'), hint=el('privHint'), statusEl=el('privStatus'), err=el('privErr'),
       openBtn=el('privOpen'), removeBtn=el('privRemove'), vipView=el('vipView'), vipFrame=el('vipFrame'),
       guide=el('guideList');
-  var stored=null, url=null, viewing=false;
+  var stored=null, viewing=false;
 
-  function revoke(){ if(url){ URL.revokeObjectURL(url); url=null; } }
   function stamp(ms){
     var d=new Date(ms), p=function(n){ return (n<10?'0':'')+n; };
     return d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+' · '+p(d.getHours())+':'+p(d.getMinutes());
   }
-  function isOurs(t){ return t.indexOf('مرجع QC')!==-1 && t.indexOf('const SECTIONS')!==-1; }
+
+  // The app shell lives in this page. Only the project data is stored on the device.
+  var tplCache=null;
+  function getTpl(){
+    if(tplCache) return Promise.resolve(tplCache);
+    return fetch('app.html',{cache:'no-cache'}).then(function(r){ return r.text(); }).then(function(t){ tplCache=t; return t; });
+  }
+
+  function parseData(text, name){
+    try {
+      var o=JSON.parse(text);
+      if(o && o.app==='QC-ITP' && o.kind==='data' && Array.isArray(o.sections) && o.sections.length){
+        return {sections:o.sections};
+      }
+    } catch(e){}
+    var i=text.indexOf('const SECTIONS');
+    if(i>-1){
+      var j=text.indexOf('[', i), d=0, k=j;
+      while(k<text.length){
+        var c=text[k];
+        if(c==='[') d++;
+        else if(c===']'){ d--; if(d===0){ k++; break; } }
+        else if(c==='"'||c==="'"){ var q=c; k++; while(k<text.length && text[k]!==q){ if(text[k]==='\\') k++; k++; } }
+        k++;
+      }
+      try {
+        var arr=(new Function('return ('+text.slice(j,k)+')'))();
+        if(Array.isArray(arr) && arr.length) return {sections:arr};
+      } catch(e){}
+    }
+    return null;
+  }
 
   function db(){
     return new Promise(function(res, rej){
@@ -257,45 +289,45 @@ document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h
   }
 
   function render(){
-    if(viewing && stored){
-      revoke();
-      url=URL.createObjectURL(new Blob([stored.text],{type:'text/html'}));
-      vipFrame.src=url;
+    if(viewing && stored && stored.data){
+      vipFrame.removeAttribute('src');
+      getTpl().then(function(t){
+        vipFrame.srcdoc=t.replace('__QCDATA__', JSON.stringify(stored.data));
+      });
       vipView.hidden=false;
       document.body.classList.add('vip');
       guide.hidden=true;
     } else {
       vipView.hidden=true;
       document.body.classList.remove('vip');
+      vipFrame.removeAttribute('srcdoc');
       vipFrame.removeAttribute('src');
-      revoke();
       guide.hidden=false;
     }
-    var has=!!stored;
-    pickText.textContent = has ? 'تغيير الملف' : 'افتح نسختك الخاصة';
+    var has=!!(stored && stored.data);
+    pickText.textContent = has ? 'تغيير الملف' : 'افتح ملف البيانات';
     openBtn.hidden = !(has && !viewing);
     removeBtn.hidden = !has;
     if(has){
       statusEl.textContent='نسختك VIP محفوظة على جهازك'+(stored.savedAt?' · آخر تحديث '+stamp(stored.savedAt):'')+' — بتفتح لوحدها كل مرة.';
       statusEl.hidden=false;
-      hint.textContent='الملف بيتقرأ ويتخزن في المتصفح على جهازك بس — مش بيترفع ولا بيتخزن على أي سيرفر.';
+      hint.textContent='التصميم والبحث والتحديثات جوه الموقع نفسه. الملف اللي عندك بيانات المشروع بس — مش بيتغير لما التصميم يتحدث.';
     } else {
       statusEl.hidden=true;
-      hint.textContent='لو معاك ملف نسختك الكاملة على الموبايل، اختاره من هنا وهيفتح على طول على الشاشة كلها. الملف بيتقرأ على جهازك بس — مش بيترفع ولا بيتخزن على أي سيرفر.';
+      hint.textContent='حمّل ملف البيانات (qc-itp-data.json) واختاره من هنا، وهيفتح على طول على الشاشة كلها. الملف بيتقرأ ويتخزن على جهازك بس — مش بيترفع ولا بيتخزن على أي سيرفر.';
     }
   }
 
   function takeFile(f){
     err.hidden=true;
-    var okType=/\.html?$/i.test(f.name)||f.type==='text/html';
-    if(!okType){ fail('الملف لازم يكون صفحة HTML — اختار ملف بآخره .html.'); return; }
     if(f.size>6*1024*1024){ fail('الملف كبير أكتر من اللازم.'); return; }
     var r=new FileReader();
     r.onerror=function(){ fail('مش قادر أقرا الملف — جرّب تختاره تاني.'); };
     r.onload=function(){
-      var t=String(r.result||'');
-      if(!isOurs(t)){ fail('الملف ده مش نسخة من التطبيق.'); return; }
-      var rec={text:t, name:f.name, savedAt:Date.now()};
+      var text=String(r.result||'');
+      var data=parseData(text, f.name);
+      if(!data){ fail('الملف ده مش ملف بيانات التطبيق. اختار الملف اللي اسمه qc-itp-data.json.'); return; }
+      var rec={data:data, name:f.name, savedAt:Date.now()};
       dbPut(rec).then(function(){ stored=rec; viewing=true; render(); },
                       function(){ stored=rec; viewing=true; render(); });
     };
@@ -315,10 +347,8 @@ document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h
   removeBtn.addEventListener('click', doRemove);
   el('vipRemove').addEventListener('click', doRemove);
 
-  window.addEventListener('pagehide', revoke);
-
   dbGet().then(function(rec){
-    if(rec && rec.text && isOurs(rec.text)){ stored=rec; viewing=true; render(); }
+    if(rec && rec.data){ stored=rec; viewing=true; render(); }
     else if(rec){ dbDel(); render(); }
     else render();
   }).catch(function(){ render(); });
