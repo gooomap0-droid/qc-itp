@@ -211,7 +211,7 @@ footer.f .l{height:1px;background:var(--line);margin:0 0 14px}
   </div>
 </div>
 
-<div class="card">
+<div class="card" id="wir">
   <div class="card-h"><span class="t">إزاي تقرا WIR</span><span class="chev">▾</span></div>
   <div class="card-b">
     <p><span class="tag">WIR</span> = <span class="en">Work Inspection Request</span> — طلب فحص لمرحلة شغل خلصت. الفورم بيتقسم ستة أقسام من A لـ F، وكل قسم بيجاوب على سؤال. قسم فاضي أو توقيع ناقص = الفحص مش مكتمل.</p>
@@ -416,6 +416,18 @@ document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h
                                    function(){ stored=null; viewing=false; render(); }); }
   removeBtn.addEventListener('click', doRemove);
 
+  function openFromHash(){
+    if(location.hash !== '#wir') return false;
+    var c=document.getElementById('wir');
+    if(!c) return false;
+    if(viewing){ viewing=false; render(); }
+    document.querySelectorAll('.card').forEach(function(x){ x.classList.remove('open'); });
+    c.classList.add('open');
+    setTimeout(function(){ c.scrollIntoView({block:'start'}); }, 60);
+    return true;
+  }
+  window.addEventListener('hashchange', openFromHash);
+
   dbGet().then(function(rec){
     if(rec && rec.data){ stored=rec; viewing=true; render(); return; }
     if(rec && rec.text){                      // migrate an old full-page copy into data
@@ -426,7 +438,8 @@ document.querySelectorAll('.card-h').forEach(h=>h.addEventListener('click',()=>h
     }
     if(rec){ dbDel(); }
     render();
-  }).catch(function(){ render(); });
+    openFromHash();
+  }).catch(function(){ render(); openFromHash(); });
 })();
 </script>
 </body>
