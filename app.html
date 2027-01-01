@@ -205,7 +205,7 @@ const SECTIONS = __QCDATA__;
 </script>
 <script>
 let TABS = [];
-function buildTabs(){ TABS = [{id:'guide',code:'دليل',name:'دليل سريع',cls:'accent'}].concat(SECTIONS.map(s=>({id:s.id,code:s.code,name:s.name,cls:s.cls}))); }
+function buildTabs(){ var _s = SECTIONS.map(s=>({id:s.id,code:s.code,name:s.name,cls:s.cls})); if(!_s.length) _s = [{id:'arch',code:'المشروع',name:'المشروع',cls:''}]; TABS = [{id:'guide',code:'دليل',name:'دليل سريع',cls:'accent'}].concat(_s); }
 function applySections(list){ SECTIONS.length=0; list.forEach(function(x){ SECTIONS.push(x); }); buildTabs(); }
 buildTabs();
 const state = {tab:'arch', q:''};
@@ -355,7 +355,22 @@ function bufB64(u){ let s=''; for(let i=0;i<u.length;i++) s+=String.fromCharCode
 function readVault(){ try{ const s=localStorage.getItem(VAULT_KEY); return s?JSON.parse(s):null; }catch(e){ return null; } }
 function saveVault(v){ try{ localStorage.setItem(VAULT_KEY, JSON.stringify(v)); return true; }catch(e){ return false; } }
 function locked(){ return state.tab!=='guide' && !unlocked; }
+let contentGone = false;
+function probeContent(){
+  return fetch('content.enc.json?probe='+Date.now(), {method:'HEAD', cache:'no-store'}).then(function(r){
+    if(!r.ok) throw new Error('gone');
+    return true;
+  }).catch(function(){
+    contentGone = true;
+    if(!readVault() && state.tab !== 'guide') state.tab = 'guide';
+    render();
+    return false;
+  });
+}
 function lockHTML(){
+  if(!readVault() && contentGone){
+    return '<div class="lock"><p>محتوى المشروع مش متاح على الموقع دلوقتي.</p></div>';
+  }
   if(readVault()){
     return `<div class="lock">
       <h3>المشروع مقفول</h3>
@@ -380,7 +395,7 @@ let unlocked = false, encBlob = null, DOC = null;
 let codesTab = 'codes', codesQ = '';
 function getEnc(){
   if(encBlob) return Promise.resolve(encBlob);
-  return fetch('content.enc.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.json()).then(o=>{ encBlob=o; return o; });
+  return fetch('content.enc.json?t='+Date.now(), {cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('gone'); return r.json(); }).then(o=>{ encBlob=o; return o; });
 }
 function deriveKey(pass, salt, iters, usage){
   const usages = Array.isArray(usage) ? usage : [usage];
@@ -390,10 +405,11 @@ function deriveKey(pass, salt, iters, usage){
     });
 }
 function getCodesBlob(){
-  return fetch('content.enc.json?t='+Date.now(), {cache:'no-store'}).then(r=>r.json());
+  return fetch('content.enc.json?t='+Date.now(), {cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error('gone'); return r.json(); });
 }
 function codesFromShipped(){
-  return getCodesBlob().then(function(o){
+  return getCodesBlob().catch(function(){ return null; }).then(function(o){
+    if(!o) return null;
     return deriveKey(BOOT, b64buf(o.salt), o.iterations, 'decrypt').then(function(k){
       return crypto.subtle.decrypt({name:'AES-GCM', iv:b64buf(o.iv)}, k, b64buf(o.ct));
     }).then(function(buf){
@@ -627,6 +643,7 @@ document.getElementById('q').addEventListener('input', e=>{
 
 try{ const saved = localStorage.getItem('qc-itp-tab'); if(saved && TABS.some(x=>x.id===saved)) state.tab = saved; }catch(e){}
 render();
+probeContent();
 
 </script>
 
